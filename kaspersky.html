@@ -2675,6 +2675,21 @@ body.light .account-area .acc-logout:hover{color:#DC2626;}
   const db = firebase.firestore();
   try { db.settings({ experimentalAutoDetectLongPolling: true, ignoreUndefinedProperties: true }); } catch (e) { console.warn('Firestore settings:', e); }
 
+  // إشعار المشرف على هاتفه (Cloudflare Worker)
+  const NOTIFY_URL = 'https://petya-notify.thepetyacompany.workers.dev';
+  async function notifyAdmin(orderId, type){
+    try{
+      const u = auth.currentUser; if (!u) return;
+      const token = await u.getIdToken();
+      fetch(NOTIFY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ id: orderId, type: type || 'new' }),
+        keepalive: true
+      }).catch(() => {});
+    }catch(e){}
+  }
+
   // ---------- Thank-you overlay ----------
   const thankyouOverlay = document.getElementById('thankyouOverlay');
   const tyName = document.getElementById('tyName');
@@ -3122,6 +3137,7 @@ body.light .account-area .acc-logout:hover{color:#DC2626;}
       }
       clearTimeout(slowTimer);
       showErr('');
+      notifyAdmin(orderRef.id, 'new');
       lastOrderNo = '#' + String(orderRef.id).slice(0, 6).toUpperCase();
       tyOrderNo.textContent = lastOrderNo;
       tyOrder.hidden = false;

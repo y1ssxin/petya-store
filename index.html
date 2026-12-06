@@ -4076,6 +4076,21 @@ body.light .ft-cat a:hover, body.light .ft-col a:hover{ color:var(--accent); }
   // Orders are written to this Firestore collection. Review them anytime at:
   // Firebase Console → Firestore Database → data → "orders"
   const db = firebase.firestore();
+
+  // إشعار المشرف على هاتفه (Cloudflare Worker)
+  const NOTIFY_URL = 'https://petya-notify.thepetyacompany.workers.dev';
+  async function notifyAdmin(orderId, type){
+    try{
+      const u = auth.currentUser; if (!u) return;
+      const token = await u.getIdToken();
+      fetch(NOTIFY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ id: orderId, type: type || 'new' }),
+        keepalive: true
+      }).catch(() => {});
+    }catch(e){}
+  }
 </script>
 
 <script>
@@ -4306,7 +4321,7 @@ body.light .ft-cat a:hover, body.light .ft-col a:hover{ color:var(--accent); }
 
     // Save the order to Firestore so the team can follow up directly.
     // Review all orders anytime at: Firebase Console → Firestore Database → orders
-    db.collection('orders').add(orderData).catch((err) => {
+    db.collection('orders').add(orderData).then((ref) => notifyAdmin(ref.id, 'new')).catch((err) => {
       console.error('Failed to save order to Firestore:', err);
     });
 

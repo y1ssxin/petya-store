@@ -1795,6 +1795,21 @@ body.light .am-menu{box-shadow:0 24px 60px rgba(30,60,120,.2);}
   });
   const delay = (ms) => new Promise((r) => setTimeout(r, ms));
 
+  // إشعار المشرف على هاتفه (Cloudflare Worker)
+  const NOTIFY_URL = 'https://petya-notify.thepetyacompany.workers.dev';
+  async function notifyAdmin(orderId, type){
+    try{
+      const u = auth.currentUser; if (!u) return;
+      const token = await u.getIdToken();
+      fetch(NOTIFY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ id: orderId, type: type || 'new' }),
+        keepalive: true
+      }).catch(() => {});
+    }catch(e){}
+  }
+
   // ============================================================
   //  مفتاح الدخول برقم الهاتف:
   //  false = مخفي (Google فقط)   |   true = ظاهر (الهاتف + Google)
@@ -2408,6 +2423,7 @@ body.light .am-menu{box-shadow:0 24px 60px rgba(30,60,120,.2);}
       try {
         await db.collection('orders').doc(order.id).update({ customerReport: 'not_received', reportedAt: TS() });
         order.customerReport = 'not_received';
+        notifyAdmin(order.id, 'report');
         renderOrders();
       } catch (err){
         console.error('Saving the report failed:', err);

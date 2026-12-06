@@ -1980,6 +1980,21 @@
   const googleProvider = new firebase.auth.GoogleAuthProvider();
   const db = firebase.firestore();
 
+  // إشعار المشرف على هاتفه (Cloudflare Worker)
+  const NOTIFY_URL = 'https://petya-notify.thepetyacompany.workers.dev';
+  async function notifyAdmin(orderId, type){
+    try{
+      const u = auth.currentUser; if (!u) return;
+      const token = await u.getIdToken();
+      fetch(NOTIFY_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token },
+        body: JSON.stringify({ id: orderId, type: type || 'new' }),
+        keepalive: true
+      }).catch(() => {});
+    }catch(e){}
+  }
+
   // ---------- Thank-you overlay ----------
   const thankyouOverlay = document.getElementById('thankyouOverlay');
   const tyName = document.getElementById('tyName');
@@ -2103,7 +2118,7 @@
       `;
     }
 
-    db.collection('orders').add(orderData).catch((err) => {
+    db.collection('orders').add(orderData).then((ref) => notifyAdmin(ref.id, 'new')).catch((err) => {
       console.error('Failed to save order to Firestore:', err);
     });
 
@@ -2563,7 +2578,7 @@
       uid: (auth.currentUser && auth.currentUser.uid) || null,
       status: 'new',
       createdAt: firebase.firestore.FieldValue.serverTimestamp()
-    }).catch((err) => console.error('Failed to save order to Firestore:', err));
+    }).then((ref) => notifyAdmin(ref.id, 'new')).catch((err) => console.error('Failed to save order to Firestore:', err));
 
     closeThankYou();
     openThankYou();
