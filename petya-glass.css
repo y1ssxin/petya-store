@@ -1,0 +1,56 @@
+/* Petya glass + aurora theme (shared by every page) */
+:root{--bg:#050A1C;--bg-elev:#0A1330;--surface:#0E1A40;--surface-2:#152657;--border:rgba(160,190,255,.14);--border-strong:rgba(160,190,255,.28);--accent:#3D6BFF;--accent-2:#22D3EE;--accent-soft:rgba(61,107,255,.2);--header-bg:rgba(8,14,38,.6);--glass:linear-gradient(160deg,rgba(255,255,255,.085),rgba(255,255,255,.03));--glass-blur:blur(18px) saturate(160%);--glass-edge:inset 0 1px 0 rgba(255,255,255,.09)}
+body.light{--bg:#E8EFFF;--bg-elev:#F2F6FF;--surface:#F5F8FF;--surface-2:#DAE6FF;--border:rgba(30,70,160,.14);--border-strong:rgba(30,70,160,.24);--accent:#2457F5;--accent-soft:rgba(36,87,245,.12);--header-bg:rgba(240,245,255,.66);--glass:linear-gradient(160deg,rgba(255,255,255,.82),rgba(255,255,255,.52));--glass-edge:inset 0 1px 0 rgba(255,255,255,.9)}
+body::before{background:radial-gradient(55% 45% at 85% 0%,rgba(40,80,255,.44),transparent 70%),radial-gradient(45% 40% at 0% 30%,rgba(34,211,238,.18),transparent 70%),radial-gradient(60% 50% at 100% 85%,rgba(90,60,255,.26),transparent 70%),radial-gradient(50% 45% at 5% 100%,rgba(0,150,255,.24),transparent 70%)}
+body.light::before{background:radial-gradient(55% 45% at 85% 0%,rgba(60,100,255,.26),transparent 70%),radial-gradient(45% 40% at 0% 30%,rgba(34,211,238,.2),transparent 70%),radial-gradient(60% 50% at 100% 85%,rgba(120,90,255,.16),transparent 70%),radial-gradient(50% 45% at 5% 100%,rgba(0,150,255,.16),transparent 70%)}
+header{top:10px;width:min(1180px,calc(100% - 24px));margin:10px auto 0;border:1px solid var(--border);border-radius:22px;background:var(--header-bg);box-shadow:var(--glass-edge),0 14px 40px rgba(0,10,50,.3)}
+body.light header{box-shadow:var(--glass-edge),0 12px 34px rgba(30,70,160,.14)}
+.product-card,.why-card,.testi,.faq-item,.contact-form,.pm-order-form,.thankyou-summary{background:var(--glass);-webkit-backdrop-filter:var(--glass-blur);backdrop-filter:var(--glass-blur);box-shadow:var(--glass-edge),var(--shadow-card)}
+.tile,.step,.cta-banner{background:var(--glass);box-shadow:var(--glass-edge),var(--shadow-card)}
+.logo-mark{border-radius:0;overflow:visible;box-shadow:none;filter:drop-shadow(0 4px 14px rgba(61,107,255,.6))}
+body.light .logo-mark{filter:drop-shadow(0 3px 8px rgba(36,87,245,.28))}
+body.light .logo-mark img{filter:invert(1)}
+.btn-primary{background:linear-gradient(135deg,#2a5bff,#22b8f0);border:1px solid rgba(255,255,255,.18);box-shadow:0 10px 30px -8px rgba(40,100,255,.65),inset 0 1px 0 rgba(255,255,255,.25)}
+.eyebrow{color:#A9C8FF}body.light .eyebrow{color:#1E47C8}
+@media(max-width:900px){header{top:0;width:100%;margin:0;border-radius:0;border-width:0 0 1px}}
+
+/* ===== Header / logo / scroll fixes (shared, loaded last) ===== */
+/* 1) One logo size on every page (30px desktop, 28px mobile). */
+.logo-mark{width:30px !important;height:30px !important;min-width:0 !important;flex:0 0 30px !important}
+.logo-mark img{width:100% !important;height:100% !important}
+@media(max-width:760px){.logo-mark{width:clamp(22px,7.2vw,28px) !important;height:clamp(22px,7.2vw,28px) !important;flex:0 0 clamp(22px,7.2vw,28px) !important}}
+/* 2) Remove the old header shadow and the logo glow */
+header,body.light header{box-shadow:none !important}
+.logo-mark,body.light .logo-mark{filter:none !important}
+body.light .logo-mark img{filter:invert(1) !important}
+/* 3) Stop the text smearing while scrolling fast: no live blur behind scrolling content.
+      Header becomes (almost) solid and the cards drop their backdrop blur. */
+header{-webkit-backdrop-filter:none !important;backdrop-filter:none !important;background:#080e26 !important}
+body.light header{background:#d6e2f9 !important}
+.product-card,.why-card,.testi,.faq-item,.contact-form,.pm-order-form,.thankyou-summary{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+
+/* 4) Index hero: no dark panel edge / shadow under the header (keep dots + glows, fade them in from the top) */
+.hero::before,body.light .hero::before{background-color:transparent !important;
+  -webkit-mask-image:radial-gradient(ellipse 85% 95% at 50% 42%,#000 35%,transparent 88%),linear-gradient(to bottom,transparent 0,#000 32%) !important;
+  -webkit-mask-composite:source-in !important;
+  mask-image:radial-gradient(ellipse 85% 95% at 50% 42%,#000 35%,transparent 88%),linear-gradient(to bottom,transparent 0,#000 32%) !important;
+  mask-composite:intersect !important}
+/* 5) Same pinned header position on every page (floating pill on desktop, flush on mobile) */
+@media(min-width:901px){html:not(.is-standalone) header{position:sticky !important;top:10px !important}}
+@media(max-width:900px){header{position:sticky !important;top:0 !important}}
+
+/* 6) Index hero: blur-free background (soft radial gradients only, no blur filters or backdrop blur) */
+.hero .blob,.hero-visual::before{-webkit-filter:none !important;filter:none !important}
+/* card corner glow: a soft radial gradient (no blur, no hard square edge) */
+.product-card::before{-webkit-filter:none !important;filter:none !important;background:radial-gradient(closest-side,var(--pc-glow,var(--accent)),transparent) !important;opacity:.32 !important}
+.hero,.hero *{-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+
+/* 7) Floating pill header at every width (same look as desktop). The installed iPhone app keeps its flush header under the status bar. */
+@media(max-width:900px){
+  html:not(.is-standalone) header{top:10px !important;width:min(1180px,calc(100% - 24px)) !important;margin:10px auto 0 !important;border:1px solid var(--border) !important;border-radius:22px !important}
+}
+
+/* 8) Light mode: calmer brightness, more color (closer to the dark theme's glow) */
+body.light{--bg:#C4D4F4;--bg-elev:#D3E0F8;--surface:#DCE7FA;--surface-2:#B5C9EF;--border:rgba(30,70,160,.2);--border-strong:rgba(30,70,160,.32);--accent-soft:rgba(36,87,245,.16);--header-bg:#D6E2F9;--glass:linear-gradient(160deg,rgba(255,255,255,.58),rgba(255,255,255,.32));--glass-edge:inset 0 1px 0 rgba(255,255,255,.65)}
+body.light::before{background:radial-gradient(55% 45% at 85% 0%,rgba(60,100,255,.42),transparent 70%),radial-gradient(45% 40% at 0% 30%,rgba(34,211,238,.34),transparent 70%),radial-gradient(60% 50% at 100% 85%,rgba(130,90,255,.3),transparent 70%),radial-gradient(50% 45% at 5% 100%,rgba(0,150,255,.28),transparent 70%)}
+body.light .hv-card,body.light .hv-chip{background:rgba(226,236,253,.85) !important}
