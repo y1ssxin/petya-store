@@ -169,7 +169,64 @@ main{margin-inline-start:276px;padding:30px 30px 30px 26px}
 .loading .gp::after,.loading .stat::after{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.13) 50%,transparent 70%);background-size:200% 100%;animation:sh 1.3s infinite}
 @media(prefers-reduced-motion:reduce){.loading .gp::after,.loading .stat::after{animation:none}}
 @media(max-width:920px){header{inset-block:auto;top:8px;margin:8px;border-radius:20px}main{margin-inline-start:0;padding:14px}.home>*{grid-column:1/-1!important}.tr,.dn{flex-direction:column}}
-img.logo{background:none!important;border-radius:0}[data-theme=light] img.logo{filter:invert(1)}</style>
+img.logo{background:none!important;border-radius:0}[data-theme=light] img.logo{filter:invert(1)}/* ===== Products manager ===== */
+#prodView{display:none}
+#app[data-v=products] #prodView{display:block}
+#app[data-v=products] .stats,#app[data-v=products] .grid,#app[data-v=products] .home,#app[data-v=products] .greet{display:none!important}
+.pv-top{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pv-top h2{margin:0;font-size:18px;flex:1 1 auto}
+.pv-top input[type=search]{flex:1 1 200px;min-width:160px;max-width:320px}
+.pv input,.pv select,.pv textarea,.pv-box input,.pv-box select,.pv-box textarea{font-family:inherit;font-size:14px;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;outline:none}
+.pv input:focus,.pv select:focus,.pv-box input:focus,.pv-box select:focus,.pv-box textarea:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(61,107,255,.18)}
+.pv-box textarea{resize:vertical;min-height:84px;line-height:1.7}
+.pv-btn{background:var(--accent);color:#fff;border-radius:12px;padding:10px 16px;font-weight:700;font-size:14px;border:0;cursor:pointer;transition:.15s;white-space:nowrap}
+.pv-btn:hover{filter:brightness(1.1)}
+.pv-btn.ghost{background:var(--card2);color:var(--text);border:1px solid var(--line)}
+.pv-btn.danger{background:rgba(220,38,38,.12);color:#ef4444;border:1px solid rgba(220,38,38,.3)}
+.pv-btn[disabled]{opacity:.55;cursor:not-allowed}
+.pv-note{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;padding:14px 16px;border-radius:16px;border:1px solid var(--line);background:var(--card2);margin-bottom:14px;font-size:14px;line-height:1.8}
+.pv-note.warn{border-color:rgba(245,158,11,.45);background:rgba(245,158,11,.09)}
+.pv-note.err{border-color:rgba(239,68,68,.45);background:rgba(239,68,68,.08)}
+.pv-note b{display:block;margin-bottom:2px}
+.pv-note pre{direction:ltr;text-align:left;background:rgba(0,0,0,.28);color:#dbe4ff;padding:12px;border-radius:12px;overflow:auto;font-size:12.5px;line-height:1.6;margin:8px 0 0;width:100%;white-space:pre-wrap}
+.pv-list{display:flex;flex-direction:column;gap:10px}
+.pv-row{display:grid;grid-template-columns:auto 1fr auto;gap:14px;align-items:center;padding:12px 14px;border-radius:16px;background:var(--card2);border:1px solid var(--line)}
+.pv-row.soldout{border-color:rgba(239,68,68,.35)}
+.pv-row.hidden{opacity:.62}
+.pv-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;color:#fff;flex:none}
+.pv-ic svg{width:24px;height:24px}
+.pv-main{min-width:0}
+.pv-main b{font-size:15px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pv-main small{color:var(--faint);font-size:12px}
+.pv-prices{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.pv-p{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:3px 4px 3px 10px;font-size:12.5px;color:var(--dim)}
+.pv-p input{width:84px;padding:5px 8px;border-radius:8px;font-size:13px;font-weight:700;text-align:center}
+.pv-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pv-ctl select{width:auto;min-width:128px;padding:8px 10px;font-weight:700}
+.pv-ctl select.st-available{color:#16a34a}.pv-ctl select.st-soldout{color:#ef4444}.pv-ctl select.st-hidden{color:var(--faint)}
+.pv-mv{display:flex;flex-direction:column;gap:2px}
+.pv-mv button{background:var(--card);border:1px solid var(--line);border-radius:8px;width:28px;height:20px;font-size:10px;line-height:1;cursor:pointer;color:var(--dim)}
+.pv-mv button:hover{color:var(--accent);border-color:var(--accent)}
+.pv-ov{position:fixed;inset:0;background:rgba(3,6,18,.62);z-index:50;display:flex;align-items:flex-start;justify-content:center;padding:24px 14px;overflow:auto}
+.pv-ov.hide{display:none}
+.pv-box{background:var(--bg);border:1px solid var(--line);border-radius:22px;width:100%;max-width:680px;padding:22px;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.pv-box h2{margin:0 0 16px;font-size:19px}
+.pv-f{display:grid;gap:14px}
+.pv-f label{display:block;font-size:13px;font-weight:700;color:var(--dim);margin-bottom:6px}
+.pv-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv-3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:12px}
+.pv-box input[type=color]{padding:3px;height:42px;cursor:pointer}
+.pv-icons{display:flex;flex-wrap:wrap;gap:8px}
+.pv-icons button{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--text);display:grid;place-items:center;cursor:pointer}
+.pv-icons button svg{width:22px;height:22px}
+.pv-icons button.on{border-color:var(--accent);box-shadow:0 0 0 3px rgba(61,107,255,.25);background:var(--accent);color:#fff}
+.pv-dur{display:grid;grid-template-columns:1fr 130px 40px;gap:8px;margin-bottom:8px}
+.pv-dur button{border-radius:10px;border:1px solid var(--line);background:var(--card2);color:#ef4444;cursor:pointer;font-size:16px}
+.pv-actions{display:flex;gap:10px;justify-content:flex-start;margin-top:6px;flex-wrap:wrap}
+.pv-err{color:#ef4444;font-size:13px;font-weight:600;min-height:18px}
+@media(max-width:640px){.pv-row{grid-template-columns:auto 1fr}.pv-ctl{grid-column:1/-1;justify-content:flex-start}.pv-2,.pv-3{grid-template-columns:1fr}.pv-dur{grid-template-columns:1fr 100px 40px}}
+
+</style>
 <link rel="manifest" href="admin-manifest.json">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -194,7 +251,7 @@ img.logo{background:none!important;border-radius:0}[data-theme=light] img.logo{f
 <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
-</defs></svg>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol></defs></svg>
 
 <div id="login" class="center">
   <div class="box">
@@ -210,7 +267,7 @@ img.logo{background:none!important;border-radius:0}[data-theme=light] img.logo{f
 <div id="app" class="hide loading" data-v="home">
   <header>
     <div class="brand"><img class="logo" alt="Petya" src="data:image/webp;base64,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"><span>لوحة التحكم</span><span class="pill" id="pill"><span class="dot"></span>مباشر</span></div>
-    <nav id="nav"><button class="on" data-v="home"><svg class="ic"><use href="#i-home"/></svg> نظرة عامة</button><button data-v="orders"><svg class="ic"><use href="#i-box"/></svg> الطلبات <em id="nBadge" class="hide">0</em></button><button data-v="people"><svg class="ic"><use href="#i-user"/></svg> الحسابات وتسجيل الدخول</button></nav>
+    <nav id="nav"><button class="on" data-v="home"><svg class="ic"><use href="#i-home"/></svg> نظرة عامة</button><button data-v="orders"><svg class="ic"><use href="#i-box"/></svg> الطلبات <em id="nBadge" class="hide">0</em></button><button data-v="people"><svg class="ic"><use href="#i-user"/></svg> الحسابات وتسجيل الدخول</button><button data-v="products"><svg class="ic"><use href="#i-tag"/></svg> المنتجات</button></nav>
     <div class="tools">
       <button class="chip" id="themeBtn" onclick="toggleTheme()"><svg class="ic i-moon"><use href="#i-moon"/></svg><svg class="ic i-sun"><use href="#i-sun"/></svg></button>
       <button class="chip" id="soundBtn"><svg class="ic"><use href="#i-bell"/></svg></button>
@@ -246,8 +303,13 @@ img.logo{background:none!important;border-radius:0}[data-theme=light] img.logo{f
         <section class="panel"><h2>أحدث الحسابات</h2><div id="users"></div></section>
       </div>
     </div>
+    <section id="prodView" class="panel pv">
+      <div class="pv-top"><h2>المنتجات <small id="pvCount"></small></h2><input id="pvSearch" type="search" placeholder="بحث عن منتج..."><button class="pv-btn" id="pvNew">＋ منتج جديد</button></div>
+      <div id="pvBody"><div class="sk"></div><div class="sk"></div></div>
+    </section>
   </main>
 </div>
+<div id="pvModal" class="pv-ov hide"><div class="pv-box"><div id="pvModalBody"></div></div></div>
 
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.13.1/firebase-auth-compat.js"></script>
@@ -472,6 +534,182 @@ function viz(){
   $('lg').innerHTML=g.map(([l,c,n])=>`<li style="--c:${c}"><span>${l}</span><b>${n}</b></li>`).join('');
 }
 setTimeout(()=>$('app').classList.remove('loading'),6000);
+</script>
+<script>
+const SEED=[{"id": "netflix", "name": "Netflix Premium", "category": "streaming", "pill": "الأكثر طلباً", "desc": "مشاهدة بجودة 4K على بروفايل خاص برمز PIN، بمكتبة أفلام ومسلسلات عالمية متجددة.", "features": ["جودة Ultra HD 4K", "مشاهدة على بروفايل خاص برمز PIN خاص بك", "تحديث المكتبة أسبوعياً"], "durations": [{"label": "شهر", "price": 1200}, {"label": "3 أشهر", "price": 2700}], "color": "#E50914", "icon": "<path d=\"M4 10 5 5h14l1 5\"></path><rect height=\"9\" rx=\"1.5\" width=\"16\" x=\"4\" y=\"10\"></rect><path d=\"m7 5 2 5M11 5l2 5M15 5l2 5\"></path>", "status": "available", "order": 1}, {"id": "chatgpt", "name": "ChatGPT Pro", "category": "ai", "pill": "الأعلى تقييماً", "desc": "إجابات أسرع وأدق، وصول أولوية للنماذج الجديدة، وقدرة أكبر على التحليل والكتابة.", "features": ["وصول كامل لأحدث النماذج", "حد استخدام أعلى بلا انتظار", "تفعيل على حساب مشترك"], "durations": [{"label": "شهر", "price": 1200}, {"label": "3 أشهر", "price": 2400}, {"label": "سنة", "price": 6500}], "color": "#10A37F", "icon": "<rect height=\"10\" rx=\"3\" width=\"14\" x=\"5\" y=\"9\"></rect><path d=\"M12 9V5\"></path><circle cx=\"12\" cy=\"3.5\" fill=\"currentColor\" r=\"1.3\" stroke=\"none\"></circle><circle cx=\"9\" cy=\"14\" fill=\"currentColor\" r=\"1.2\" stroke=\"none\"></circle><circle cx=\"15\" cy=\"14\" fill=\"currentColor\" r=\"1.2\" stroke=\"none\"></circle><path d=\"M3 13h2M19 13h2\"></path>", "status": "available", "order": 2}, {"id": "canva", "name": "Canva Pro", "category": "design", "pill": "مميز", "desc": "آلاف القوالب والعناصر الحصرية، إزالة الخلفية بضغطة واحدة، وتخزين سحابي أكبر لمشاريعك.", "features": ["قوالب وعناصر تصميم حصرية", "إزالة الخلفية والتحويل التلقائي", "تخزين سحابي حتى 1TB"], "durations": [{"label": "سنة", "price": 500}], "color": "#8B3DFF", "icon": "<path d=\"M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.5-1.5-.5-2.3c0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z\"></path><circle cx=\"8\" cy=\"11\" fill=\"currentColor\" r=\"1\" stroke=\"none\"></circle><circle cx=\"8\" cy=\"15\" fill=\"currentColor\" r=\"1\" stroke=\"none\"></circle><circle cx=\"12\" cy=\"8\" fill=\"currentColor\" r=\"1\" stroke=\"none\"></circle><circle cx=\"16\" cy=\"9\" fill=\"currentColor\" r=\"1\" stroke=\"none\"></circle>", "status": "available", "order": 3}, {"id": "capcut", "name": "CapCut Pro", "category": "design", "pill": "للمبدعين", "desc": "فلاتر وتأثيرات حصرية، تصدير بجودة عالية بدون علامة مائية، وأدوات مونتاج متقدمة.", "features": ["تصدير 4K بدون علامة مائية", "مكتبة تأثيرات وقوالب Pro", "أدوات ذكاء اصطناعي للمونتاج"], "durations": [{"label": "شهر", "price": 1800}, {"label": "3 أشهر", "price": 4500}], "color": "#17D7C6", "icon": "<circle cx=\"6\" cy=\"6\" r=\"2.4\"></circle><circle cx=\"6\" cy=\"18\" r=\"2.4\"></circle><path d=\"M8 7.5 19 17M8 16.5 19 7\"></path>", "status": "available", "order": 4}, {"id": "steam", "name": "Steam GiftCard (USD)", "category": "gaming", "pill": "بطاقة هدية", "desc": "بطاقة رصيد Steam بالدولار لشراء الألعاب والإضافات والمحتوى داخل متجر Steam، تصلك مباشرة بعد الدفع.", "features": ["رصيد بالدولار الأمريكي (USD)", "شراء الألعاب والإضافات من متجر Steam", "تسليم سريع بعد تأكيد الدفع"], "durations": [{"label": "5$", "price": 1600}, {"label": "10$", "price": 3200}, {"label": "20$", "price": 6000}, {"label": "25$", "price": 7200}, {"label": "30$", "price": 9200}], "color": "#1A9FFF", "icon": "<rect height=\"14\" rx=\"2.5\" width=\"18\" x=\"3\" y=\"5\"></rect><path d=\"M3 10h18\"></path><circle cx=\"8\" cy=\"15\" fill=\"currentColor\" r=\"1.3\" stroke=\"none\"></circle><path d=\"M12.5 15h4.5\"></path>", "status": "available", "order": 5}, {"id": "xbox-giftcard", "name": "Xbox GiftCard (USA)", "category": "gaming", "pill": "بطاقة هدية", "desc": "بطاقة رصيد Xbox للمنطقة الأمريكية لشراء الألعاب والإضافات والاشتراكات من متجر Xbox ومتجر Microsoft، تصلك مباشرة بعد الدفع.", "features": ["رصيد بالدولار الأمريكي (منطقة USA)", "شراء الألعاب والإضافات من متجر Xbox", "تسليم سريع بعد تأكيد الدفع"], "durations": [{"label": "5$", "price": 1500}, {"label": "10$", "price": 2700}, {"label": "15$", "price": 3900}, {"label": "25$", "price": 6500}, {"label": "50$", "price": 12900}], "color": "#107C10", "icon": "<rect height=\"14\" rx=\"2.5\" width=\"18\" x=\"3\" y=\"5\"></rect><path d=\"M3 10h18\"></path><path d=\"m9 13.2 6 3.6M15 13.2l-6 3.6\"></path>", "status": "available", "order": 6}, {"id": "shahid", "name": "Shahid VIP", "category": "streaming", "pill": "محتوى عربي", "desc": "أضخم مكتبة للمحتوى العربي من مسلسلات، أفلام، وبرامج حصرية بجودة عالية وبدون إعلانات.", "features": ["مشاهدة بدون إعلانات", "مسلسلات وأفلام عربية حصرية", "بث مباشر للقنوات والمباريات"], "durations": [{"label": "شهر", "price": 1200}, {"label": "3 أشهر", "price": 2600}, {"label": "6 أشهر", "price": 4800}], "color": "#00C2A8", "icon": "<rect height=\"12\" rx=\"2\" width=\"17\" x=\"3.5\" y=\"6\"></rect><path d=\"M8.5 21h7M12 18v3\"></path>", "status": "available", "order": 7}, {"id": "claude", "name": "Claude Pro", "category": "ai", "pill": "", "desc": "مساعد Anthropic الذكي بقدرات تحليل وكتابة وبرمجة متقدمة، مع حد استخدام أعلى ووصول أولوية للنماذج الجديدة.", "features": ["وصول كامل لأحدث نماذج Claude", "حد استخدام أعلى بلا انتظار", "تفعيل على حساب أصلي"], "durations": [{"label": "شهر", "price": 7900}], "color": "#3B82F6", "icon": "<path d=\"M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1\" stroke-linecap=\"round\"></path><circle cx=\"12\" cy=\"12\" fill=\"currentColor\" r=\"3.2\" stroke=\"none\"></circle>", "status": "available", "order": 8}, {"id": "gemini", "name": "Gemini AI Pro", "category": "ai", "pill": "جديد", "desc": "مساعد Google الذكي مع تكامل مباشر مع Gmail وDocs وSheets وسعة تخزين إضافية.", "features": ["تفعيل حسابك الشخصي", "مساحة تخزين سحابية 5 تيرابايت", "مساحة تخزين Google إضافية", "دمج مباشر مع تطبيقات Google", "دعم فني بعد التفعيل"], "durations": [{"label": "سنة", "price": 2000}], "color": "#8C6BFF", "icon": "<path d=\"M12 2.3c.8 5.4 3.1 7.8 8.5 8.7-5.4.9-7.7 3.3-8.5 8.7-.8-5.4-3.1-7.8-8.5-8.7 5.4-.9 7.7-3.3 8.5-8.7Z\" fill=\"currentColor\"></path>", "status": "available", "order": 9}, {"id": "snapchat", "name": "Snapchat+", "category": "social", "pill": "حصري", "desc": "مزايا حصرية داخل التطبيق، فلاتر خاصة بالمشتركين، وأولوية في المزايا الجديدة.", "features": ["فلاتر وأيقونات حصرية", "أولوية تجربة الميزات الجديدة", "تخصيص متقدم للتطبيق"], "durations": [{"label": "3 أشهر", "price": 2900}, {"label": "6 أشهر", "price": 5900}, {"label": "12 شهر", "price": 8500}], "color": "#FFFC00", "icon": "<path d=\"M6 19V11a6 6 0 0 1 12 0v8l-2.2-1.6L14 19l-2-1.6L10 19l-1.8-1.6Z\"></path><circle cx=\"9.5\" cy=\"11\" fill=\"currentColor\" r=\".9\" stroke=\"none\"></circle><circle cx=\"14.5\" cy=\"11\" fill=\"currentColor\" r=\".9\" stroke=\"none\"></circle>", "status": "available", "order": 10}, {"id": "xbox-pc", "name": "Xbox Game Pass Ultimate PC", "category": "gaming", "pill": "PC فقط", "desc": "اشتراك Xbox Game Pass Ultimate حصريًا لأجهزة الكمبيوتر — مكتبة ضخمة من الألعاب، EA Play، ولعب أونلاين، تفعيل على حسابك الخاص.", "features": ["مئات الألعاب المتجددة باستمرار على PC", "اشتراك EA Play مشمول ضمن الباقة", "تفعيل سريع على حسابك الخاص"], "durations": [{"label": "1 شهر", "price": 1200}, {"label": "2 شهر", "price": 1800}], "color": "#107C10", "icon": "<rect height=\"12\" rx=\"4\" width=\"20\" x=\"2\" y=\"7\"></rect><circle cx=\"7.5\" cy=\"13\" fill=\"currentColor\" r=\"1.4\" stroke=\"none\"></circle><path d=\"M6 13h3M7.5 11.5v3\"></path><circle cx=\"16\" cy=\"10.6\" fill=\"currentColor\" r=\"0.9\" stroke=\"none\"></circle><circle cx=\"18.3\" cy=\"13\" fill=\"currentColor\" r=\"0.9\" stroke=\"none\"></circle><circle cx=\"16\" cy=\"15.4\" fill=\"currentColor\" r=\"0.9\" stroke=\"none\"></circle><circle cx=\"13.7\" cy=\"13\" fill=\"currentColor\" r=\"0.9\" stroke=\"none\"></circle>", "status": "available", "order": 11}, {"id": "primevideo", "name": "Prime Video", "category": "streaming", "pill": "حصري", "desc": "أفلام ومسلسلات حصرية من Amazon، بجودة عالية ومحتوى أصلي متجدد باستمرار.", "features": ["مشاهدة بجودة Ultra HD", "محتوى أصلي حصري من Amazon", "تحديث المكتبة باستمرار"], "durations": [{"label": "1 شهر", "price": 800}, {"label": "3 أشهر", "price": 1500}, {"label": "6 أشهر", "price": 2900}], "color": "#00A8E1", "icon": "<circle cx=\"12\" cy=\"12\" r=\"8.2\"></circle><path d=\"m10 9 5.5 3-5.5 3Z\" fill=\"none\" stroke-linejoin=\"round\"></path>", "status": "available", "order": 12}, {"id": "youtube", "name": "YouTube Premium", "category": "streaming", "pill": "بدون إعلانات", "desc": "مشاهدة بدون إعلانات، تشغيل في الخلفية، وتحميل الفيديوهات مع اشتراك YouTube Music مجاناً.", "features": ["مشاهدة بدون إعلانات نهائياً", "تشغيل في الخلفية وتحميل الفيديوهات", "يشمل YouTube Music Premium"], "durations": [{"label": "3 أشهر", "price": 4500}], "color": "#FF0000", "icon": "<rect height=\"12\" rx=\"3\" width=\"17\" x=\"3.5\" y=\"6\"></rect><path d=\"m10.5 9.5 5 2.5-5 2.5Z\" fill=\"currentColor\" stroke=\"none\"></path>", "status": "available", "order": 13}, {"id": "starzplay", "name": "STARZPLAY", "category": "streaming", "pill": "أفلام ورياضة", "desc": "مكتبة ضخمة من أحدث الأفلام والمسلسلات العالمية، بالإضافة إلى بث مباشر للمباريات بجودة عالية.", "features": ["مشاهدة بجودة HD/4K", "أحدث الأفلام والمسلسلات", "بث مباشر للمباريات الرياضية"], "durations": [{"label": "شهر", "price": 2200}], "color": "#9B1B6B", "icon": "<path d=\"m12 3 2.4 5.8L20.5 9l-4.6 4 1.4 6.2L12 16.2 6.7 19.2 8.1 13 3.5 9l6.1-.2Z\"></path>", "status": "available", "order": 14}, {"id": "crunchyroll", "name": "Crunchyroll Premium", "category": "streaming", "pill": "أنمي بلا حدود", "desc": "مشاهدة أحدث حلقات الأنمي فور بثها في اليابان، بدون إعلانات وبجودة عالية.", "features": ["مشاهدة بلا إعلانات", "حلقات جديدة فور طرحها (Simulcast)", "تحميل الحلقات للمشاهدة دون إنترنت"], "durations": [{"label": "شهر", "price": 1200}, {"label": "3 أشهر", "price": 2200}, {"label": "12 شهر", "price": 3900}], "color": "#F47521", "icon": "<circle cx=\"12\" cy=\"12\" r=\"8\"></circle><path d=\"m10 9 5 3-5 3Z\" fill=\"currentColor\" stroke=\"none\"></path>", "status": "available", "order": 15}, {"id": "microsoft365", "name": "Microsoft 365", "category": "software", "pill": "أحدث إصدار", "desc": "اشتراك Microsoft 365 أصلي لمدة سنة كاملة، مع أحدث إصدارات Word وExcel وPowerPoint و1TB تخزين OneDrive.", "features": ["اشتراك رسمي لمدة سنة كاملة", "أحدث إصدار من Word، Excel، PowerPoint", "1TB تخزين سحابي عبر OneDrive"], "durations": [{"label": "سنة", "price": 4500}], "color": "#B7472A", "icon": "<rect height=\"16\" rx=\"2\" width=\"16\" x=\"4\" y=\"4\"></rect><path d=\"M8 9h8M8 12.5h8M8 16h5\"></path>", "status": "available", "order": 16}, {"id": "windows", "name": "مفتاح تفعيل Windows", "category": "software", "pill": "مدى الحياة", "desc": "مفتاح تفعيل أصلي لنظام Windows، تفعيل دائم مدى الحياة على جهاز واحد بدون تجديد.", "features": ["تفعيل رسمي ومدى الحياة", "يعمل على جميع الإصدارات المدعومة", "إرسال المفتاح فور تأكيد الطلب"], "durations": [{"label": "Windows 11", "price": 2200}, {"label": "Windows 10", "price": 1800}], "color": "#00A4EF", "icon": "<path d=\"M4 5.5 11 4.6V11.4L4 11.6Z\"></path><path d=\"M12.3 4.4 20 3.3V11.2l-7.7.1Z\"></path><path d=\"M4 12.6 11 12.7V19.5L4 18.6Z\"></path><path d=\"M12.3 12.8 20 12.9V20.8L12.3 19.6Z\"></path>", "status": "available", "order": 17}, {"id": "disney", "name": "Disney+", "category": "streaming", "pill": "عائلي", "desc": "مكتبة ضخمة من أفلام ديزني، مارفل، ستار وورز، ناشيونال جيوغرافيك، والآن تشمل Hulu، بجودة عالية لكل العائلة.", "features": ["مشاهدة بجودة 4K Ultra HD", "محتوى ديزني، مارفل وستار وورز + Hulu", "مناسب لجميع أفراد العائلة"], "durations": [{"label": "شهر", "price": 1800}, {"label": "3 أشهر", "price": 4200}, {"label": "سنة", "price": 8500}], "color": "#113CCF", "icon": "<path d=\"m12 3 2.4 5.8L20.5 9l-4.6 4 1.4 6.2L12 16.2 6.7 19.2 8.1 13 3.5 9l6.1-.2Z\"></path>", "status": "available", "order": 18}];
+/* ===== Products manager (Firestore: products/{id}) ===== */
+const PV_CATS=[['ai','الذكاء الاصطناعي'],['streaming','بث ومشاهدة'],['design','تصميم'],['social','سوشيال ميديا'],['software','برمجيات'],['gaming','الألعاب']];
+const PV_ST={available:'متوفر',soldout:'نفد المخزون',hidden:'مخفي'};
+const PV_ICONS={
+  star:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+  bolt:'<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+  tv:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/>',
+  film:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 4v16M17 4v16M3 12h18M3 8h4M3 16h4M17 8h4M17 16h4"/>',
+  game:'<rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v5M4.5 12.5h5"/><circle cx="16" cy="11" r=".9" fill="currentColor"/><circle cx="18.5" cy="13.5" r=".9" fill="currentColor"/>',
+  gift:'<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v9h14v-9M12 8c-1.5-4-6-3-4.5 0M12 8c1.5-4 6-3 4.5 0"/>',
+  code:'<path d="m8 8-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/>',
+  music:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',
+  cloud:'<path d="M7 18a4 4 0 0 1-.5-7.97A6 6 0 0 1 18 9a4.5 4.5 0 0 1 0 9z"/>',
+  shield:'<path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+  bag:'<path d="M5 8h14l-1 12H6zM9 8V6a3 3 0 0 1 6 0v2"/>',
+  bot:'<rect x="5" y="9" width="14" height="10" rx="3"/><path d="M12 9V5"/><circle cx="12" cy="3.5" r="1.3" fill="currentColor" stroke="none"/><circle cx="9" cy="14" r="1.2" fill="currentColor" stroke="none"/><circle cx="15" cy="14" r="1.2" fill="currentColor" stroke="none"/>',
+  palette:'<path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.5-1.5-.5-2.3c0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z"/><circle cx="8" cy="11" r="1" fill="currentColor" stroke="none"/><circle cx="12" cy="8" r="1" fill="currentColor" stroke="none"/>',
+  phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+  key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 6l3 3"/>'
+};
+let PRODS=[], PV_ERR=null, pvQ='', pvDraft=null;
+
+function pvIconSvg(inner){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${inner||PV_ICONS.star}</svg>`;}
+function pvSlug(name){let s=String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,''); return s||('p-'+Date.now().toString(36));}
+function pvCat(c){const x=PV_CATS.find(a=>a[0]===c); return x?x[1]:(c||'—');}
+const pvCol=()=>db.collection('products');
+
+function startProducts(){
+  unsubs.push(pvCol().onSnapshot(snap=>{
+    PV_ERR=null; PRODS=[]; snap.forEach(d=>PRODS.push(Object.assign({id:d.id},d.data())));
+    PRODS.sort((a,b)=>(a.order||0)-(b.order||0)); renderProducts();
+  },e=>{PV_ERR=e; renderProducts();}));
+}
+(function(){const _s=window.start; window.start=function(){_s(); startProducts();};})();
+
+function renderProducts(){
+  const el=$('pvBody'); if(!el) return;
+  const missing=SEED.filter(s=>!PRODS.some(p=>p.id===s.id));
+  let h='';
+  if(PV_ERR){
+    h+=`<div class="pv-note err"><div style="flex:1"><b>تعذّر الوصول إلى المنتجات (${esc(PV_ERR.code||'')})</b>انسخ القواعد التالية في Firebase ← Firestore Database ← Rules (أضفها داخل <code>match /databases/{database}/documents</code>) ثم اضغط Publish:<pre id="pvRules">match /products/{id} {\n  allow read: if true;\n  allow write: if request.auth != null\n    &amp;&amp; exists(/databases/$(database)/documents/admins/$(request.auth.uid));\n}</pre></div><button class="pv-btn ghost" id="pvCopyRules">نسخ القواعد</button></div>`;
+  } else if(!PRODS.length){
+    h+=`<div class="pv-note warn"><div style="flex:1"><b>لم يتم رفع المنتجات إلى لوحة التحكم بعد</b>اضغط "استيراد المنتجات الحالية" لنقل المنتجات الـ ${SEED.length} الموجودة في الموقع إلى هنا، وبعدها تستطيع تعديل أسعارها وحالتها من اللوحة مباشرة. (الموقع يعمل بشكل طبيعي إلى أن تفعل ذلك.)</div><button class="pv-btn" id="pvImport">استيراد المنتجات الحالية (${SEED.length})</button></div>`;
+  } else if(missing.length){
+    h+=`<div class="pv-note"><div style="flex:1">يوجد ${missing.length} منتج من منتجات الموقع لم يُستورد بعد: ${missing.map(m=>esc(m.name)).join('، ')}</div><button class="pv-btn ghost" id="pvImport">استيراد الناقص</button></div>`;
+  }
+  const q=pvQ.trim().toLowerCase();
+  const list=PRODS.filter(p=>!q||(p.name||'').toLowerCase().includes(q)||p.id.includes(q)||pvCat(p.category).includes(q));
+  h+=`<div class="pv-list">`+list.map(p=>{
+    const st=p.status||'available';
+    const durs=(p.durations||[]).map((d,i)=>`<label class="pv-p">${esc(d.label)}<input type="number" min="0" step="50" value="${esc(d.price)}" data-act="price" data-id="${esc(p.id)}" data-i="${i}"> دج</label>`).join('');
+    return `<div class="pv-row ${st}" data-id="${esc(p.id)}">
+      <div class="pv-ic" style="background:${esc(p.color||'#3B82F6')}">${pvIconSvg(p.icon)}</div>
+      <div class="pv-main"><b>${esc(p.name)}</b><small>${esc(pvCat(p.category))} · ${esc(p.id)}</small><div class="pv-prices">${durs}</div></div>
+      <div class="pv-ctl">
+        <select class="st-${st}" data-act="status" data-id="${esc(p.id)}">${Object.keys(PV_ST).map(k=>`<option value="${k}"${k===st?' selected':''}>${PV_ST[k]}</option>`).join('')}</select>
+        <button class="pv-btn ghost" data-act="edit" data-id="${esc(p.id)}">تعديل</button>
+        <div class="pv-mv"><button data-act="up" data-id="${esc(p.id)}" title="أعلى">▲</button><button data-act="down" data-id="${esc(p.id)}" title="أسفل">▼</button></div>
+      </div></div>`;}).join('')+`</div>`;
+  if(PRODS.length&&!list.length) h+='<p class="empty">لا توجد نتائج.</p>';
+  el.innerHTML=h;
+  $('pvCount').textContent=PRODS.length?`(${PRODS.length})`:'';
+}
+
+async function pvImport(){
+  const b=$('pvImport'); if(b){b.disabled=true;}
+  try{
+    const batch=db.batch(); let n=0;
+    SEED.filter(s=>!PRODS.some(p=>p.id===s.id)).forEach(s=>{
+      const d=Object.assign({},s,{page:s.id+'.html',createdAt:firebase.firestore.FieldValue.serverTimestamp(),updatedAt:firebase.firestore.FieldValue.serverTimestamp()});
+      batch.set(pvCol().doc(s.id),d); n++;
+    });
+    await batch.commit(); toast('تم استيراد '+n+' منتج');
+  }catch(e){ alert('تعذّر الاستيراد: '+(e.code||e.message)+'\nتأكد من إضافة قواعد Firestore الخاصة بالمنتجات.'); if(b)b.disabled=false; }
+}
+
+async function pvUpdate(id,data,msg){
+  try{ await pvCol().doc(id).update(Object.assign({updatedAt:firebase.firestore.FieldValue.serverTimestamp()},data)); if(msg) toast(msg); }
+  catch(e){ alert('تعذّر الحفظ: '+(e.code||e.message)); }
+}
+async function pvMove(id,dir){
+  const arr=PRODS.slice(); const i=arr.findIndex(p=>p.id===id), j=i+dir; if(i<0||j<0||j>=arr.length) return;
+  [arr[i],arr[j]]=[arr[j],arr[i]];
+  const batch=db.batch(); arr.forEach((p,k)=>{ if((p.order||0)!==k+1) batch.update(pvCol().doc(p.id),{order:k+1}); });
+  try{ await batch.commit(); }catch(e){ alert('تعذّر الحفظ: '+(e.code||e.message)); }
+}
+
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act],#pvImport,#pvCopyRules,#pvNew,#pvClose,#pvCancel,#pvSave,#pvDelete,#pvAddDur,[data-ico],[data-rm]'); if(!t) return;
+  if(t.id==='pvImport') return pvImport();
+  if(t.id==='pvNew') return pvOpen(null);
+  if(t.id==='pvCopyRules'){ const r=$('pvRules'); navigator.clipboard&&navigator.clipboard.writeText(r.textContent).then(()=>toast('تم نسخ القواعد')); return; }
+  if(t.id==='pvClose'||t.id==='pvCancel') return pvShut();
+  if(t.id==='pvSave') return pvSave();
+  if(t.id==='pvDelete') return pvRemove();
+  if(t.id==='pvAddDur'){ pvDraftSync(); pvDraft.durations.push({label:'',price:''}); return pvForm(); }
+  if(t.dataset.rm!==undefined){ pvDraftSync(); pvDraft.durations.splice(+t.dataset.rm,1); return pvForm(); }
+  if(t.dataset.ico){ pvDraftSync(); pvDraft.icon=PV_ICONS[t.dataset.ico]; return pvForm(); }
+  const id=t.dataset.id;
+  if(t.dataset.act==='edit') return pvOpen(id);
+  if(t.dataset.act==='up') return pvMove(id,-1);
+  if(t.dataset.act==='down') return pvMove(id,1);
+});
+document.addEventListener('change',e=>{
+  const t=e.target; if(!t.dataset||!t.dataset.act) return;
+  const p=PRODS.find(x=>x.id===t.dataset.id); if(!p) return;
+  if(t.dataset.act==='status') return pvUpdate(p.id,{status:t.value},'تم تغيير الحالة: '+PV_ST[t.value]);
+  if(t.dataset.act==='price'){
+    const v=Math.round(Number(t.value)); if(!(v>0)){ renderProducts(); return; }
+    const durs=(p.durations||[]).map(d=>Object.assign({},d)); durs[+t.dataset.i].price=v;
+    return pvUpdate(p.id,{durations:durs},'تم تحديث السعر');
+  }
+});
+document.addEventListener('input',e=>{ if(e.target.id==='pvSearch'){ pvQ=e.target.value; renderProducts(); } });
+
+/* ---------- editor ---------- */
+function pvOpen(id){
+  const p=id?PRODS.find(x=>x.id===id):null;
+  pvDraft=p?JSON.parse(JSON.stringify(p)):{id:'',name:'',category:'ai',pill:'',desc:'',features:[],durations:[{label:'شهر',price:''}],color:'#3B82F6',icon:PV_ICONS.star,status:'available',order:(PRODS.reduce((m,x)=>Math.max(m,x.order||0),0)+1),image:'',page:''};
+  pvDraft._new=!p; $('pvModal').classList.remove('hide'); pvForm();
+}
+function pvShut(){ $('pvModal').classList.add('hide'); pvDraft=null; }
+function pvDraftSync(){
+  const g=id=>$(id); if(!g('pvName')) return;
+  pvDraft.name=g('pvName').value.trim(); pvDraft.category=g('pvCat').value; pvDraft.pill=g('pvPill').value.trim();
+  pvDraft.desc=g('pvDesc').value.trim(); pvDraft.features=g('pvFeat').value.split('\n').map(s=>s.trim()).filter(Boolean);
+  pvDraft.color=g('pvColor').value; pvDraft.status=g('pvStatus').value; pvDraft.order=Number(g('pvOrder').value)||0;
+  pvDraft.image=g('pvImg').value.trim();
+  pvDraft.durations=[...document.querySelectorAll('.pv-dur')].map(r=>({label:r.children[0].value.trim(),price:r.children[1].value}));
+}
+function pvForm(){
+  const d=pvDraft;
+  $('pvModalBody').innerHTML=`<h2>${d._new?'إضافة منتج جديد':'تعديل: '+esc(d.name)}</h2><div class="pv-f">
+    <div class="pv-2"><div><label>اسم المنتج</label><input id="pvName" value="${esc(d.name)}" placeholder="مثال: Spotify Premium"></div>
+    <div><label>الفئة</label><select id="pvCat">${PV_CATS.map(c=>`<option value="${c[0]}"${c[0]===d.category?' selected':''}>${c[1]}</option>`).join('')}</select></div></div>
+    <div class="pv-2"><div><label>شارة صغيرة (اختياري)</label><input id="pvPill" value="${esc(d.pill)}" placeholder="مثال: الأكثر طلباً"></div>
+    <div><label>ترتيب الظهور</label><input id="pvOrder" type="number" min="1" value="${esc(d.order)}"></div></div>
+    <div><label>الوصف</label><textarea id="pvDesc">${esc(d.desc)}</textarea></div>
+    <div><label>المميزات (كل ميزة في سطر)</label><textarea id="pvFeat">${esc((d.features||[]).join('\n'))}</textarea></div>
+    <div><label>الأسعار والمدد</label>${(d.durations.length?d.durations:[{label:'',price:''}]).map((x,i)=>`<div class="pv-dur"><input placeholder="المدة (شهر، 3 أشهر، 10$...)" value="${esc(x.label)}"><input type="number" min="0" step="50" placeholder="السعر دج" value="${esc(x.price)}"><button type="button" data-rm="${i}" title="حذف">✕</button></div>`).join('')}
+      <button type="button" class="pv-btn ghost" id="pvAddDur">＋ إضافة مدة / سعر</button></div>
+    <div class="pv-3"><div><label>الحالة</label><select id="pvStatus">${Object.keys(PV_ST).map(k=>`<option value="${k}"${k===d.status?' selected':''}>${PV_ST[k]}</option>`).join('')}</select></div>
+    <div><label>اللون</label><input id="pvColor" type="color" value="${esc(d.color||'#3B82F6')}"></div>
+    <div><label>صورة الطلب (رابط، اختياري)</label><input id="pvImg" dir="ltr" value="${esc(d.image||'')}" placeholder="https://..."></div></div>
+    <div><label>الأيقونة</label><div class="pv-icons">${Object.keys(PV_ICONS).map(k=>`<button type="button" data-ico="${k}" class="${d.icon===PV_ICONS[k]?'on':''}">${pvIconSvg(PV_ICONS[k])}</button>`).join('')}${d.icon&&!Object.values(PV_ICONS).includes(d.icon)?`<button type="button" class="on" title="الأيقونة الحالية">${pvIconSvg(d.icon)}</button>`:''}</div></div>
+    <p class="pv-err" id="pvErr"></p>
+    <div class="pv-actions"><button class="pv-btn" id="pvSave">حفظ</button><button class="pv-btn ghost" id="pvCancel">إلغاء</button>${d._new?'':'<button class="pv-btn danger" id="pvDelete" style="margin-inline-start:auto">حذف المنتج</button>'}</div>
+  </div>`;
+}
+async function pvSave(){
+  pvDraftSync(); const d=pvDraft, err=m=>{$('pvErr').textContent=m;};
+  if(!d.name) return err('اكتب اسم المنتج.');
+  const durs=d.durations.filter(x=>x.label||x.price!=='').map(x=>({label:String(x.label).trim(),price:Math.round(Number(x.price))}));
+  if(!durs.length||durs.some(x=>!x.label||!(x.price>0))) return err('أضف مدة واحدة على الأقل، وأدخل لكل مدة اسماً وسعراً أكبر من 0.');
+  const btn=$('pvSave'); btn.disabled=true;
+  try{
+    let id=d.id;
+    if(d._new){
+      id=pvSlug(d.name); let k=2; const base=id; while(PRODS.some(p=>p.id===id)) id=base+'-'+(k++);
+    }
+    const data={name:d.name,category:d.category,pill:d.pill,desc:d.desc,features:d.features,durations:durs,color:d.color,icon:d.icon,status:d.status,order:d.order||0,image:d.image||'',
+      page:d._new?('product.html?id='+encodeURIComponent(id)):(d.page||''),updatedAt:firebase.firestore.FieldValue.serverTimestamp()};
+    if(d._new) data.createdAt=firebase.firestore.FieldValue.serverTimestamp();
+    await pvCol().doc(id).set(data,{merge:true});
+    toast(d._new?'تمت إضافة المنتج':'تم حفظ التعديلات'); pvShut();
+  }catch(e){ err('تعذّر الحفظ: '+(e.code||e.message)); btn.disabled=false; }
+}
+async function pvRemove(){
+  const d=pvDraft; if(!d||d._new) return;
+  if(!confirm('حذف "'+d.name+'" نهائياً من الموقع؟\n(إن أردت إخفاءه مؤقتاً فاختر الحالة "مخفي" بدل الحذف)')) return;
+  try{ await pvCol().doc(d.id).delete(); toast('تم حذف المنتج'); pvShut(); }catch(e){ $('pvErr').textContent='تعذّر الحذف: '+(e.code||e.message); }
+}
+
 </script>
 </body>
 </html>

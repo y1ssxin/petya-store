@@ -1,6 +1,6 @@
 // Bump the version number whenever you update the site so phones get the new files.
-const CACHE = 'petya-store-v19';
-const CORE = ['./index.html', './ios-app.css', './ios-app.js', './manifest.json', './petya-glass.css', './petya-chrome.css',
+const CACHE = 'petya-store-v20';
+const CORE = ['./index.html', './ios-app.css', './ios-app.js', './manifest.json', './petya-glass.css', './petya-chrome.css', './petya-catalog.js',
               './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
 self.addEventListener('install', e => {

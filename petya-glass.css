@@ -54,3 +54,12 @@ body.light header{background:#d6e2f9 !important}
 body.light{--bg:#C4D4F4;--bg-elev:#D3E0F8;--surface:#DCE7FA;--surface-2:#B5C9EF;--border:rgba(30,70,160,.2);--border-strong:rgba(30,70,160,.32);--accent-soft:rgba(36,87,245,.16);--header-bg:#D6E2F9;--glass:linear-gradient(160deg,rgba(255,255,255,.58),rgba(255,255,255,.32));--glass-edge:inset 0 1px 0 rgba(255,255,255,.65)}
 body.light::before{background:radial-gradient(55% 45% at 85% 0%,rgba(60,100,255,.42),transparent 70%),radial-gradient(45% 40% at 0% 30%,rgba(34,211,238,.34),transparent 70%),radial-gradient(60% 50% at 100% 85%,rgba(130,90,255,.3),transparent 70%),radial-gradient(50% 45% at 5% 100%,rgba(0,150,255,.28),transparent 70%)}
 body.light .hv-card,body.light .hv-chip{background:rgba(226,236,253,.85) !important}
+
+/* 9) Catalog (products managed from the dashboard): sold-out state */
+.product-card.pc-soldout .pc-badge,.product-card.pc-soldout h3,.product-card.pc-soldout .desc,.product-card.pc-soldout .pc-features,.product-card.pc-soldout .pc-duration,.product-card.pc-soldout .price{opacity:.5;filter:grayscale(.7)}
+.pc-price-pill.pc-soldout-pill{background:rgba(239,68,68,.16) !important;color:#f87171 !important;border-color:rgba(239,68,68,.4) !important;opacity:1 !important;filter:none !important}
+body.light .pc-price-pill.pc-soldout-pill{color:#b91c1c !important}
+.pc-order.is-disabled{pointer-events:none;cursor:not-allowed;opacity:.65;background:rgba(148,163,184,.16) !important;color:var(--text-dim) !important;border-color:rgba(148,163,184,.3) !important;box-shadow:none !important}
+.po-soldout{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#f87171;font-weight:700;font-size:14px;line-height:1.7}
+body.light .po-soldout{color:#b91c1c}
+.pm-form button[type="submit"][disabled]{opacity:.6;cursor:not-allowed}

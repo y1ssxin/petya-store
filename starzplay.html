@@ -2331,8 +2331,9 @@ body.light .po-error{color:#B91C1C;}
   });
 
   // ---------- This product's order section ----------
-  const PRODUCT_NAME = "STARZPLAY";
+  let PRODUCT_NAME = "STARZPLAY";
   let PRODUCT_PRICE = 2200;
+  window.__setProduct = function (n, p){ if (n) PRODUCT_NAME = n; if (p != null) PRODUCT_PRICE = Number(p); };
 
   document.querySelectorAll('.po-duration-btn').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -2645,5 +2646,6 @@ body.light .am-menu{box-shadow:0 24px 60px rgba(30,60,120,.2);}
   if(c)apply(c);
 })();
 </script>
+<script src="petya-catalog.js" defer></script>
 </body>
 </html>
