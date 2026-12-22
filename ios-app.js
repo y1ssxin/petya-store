@@ -33,7 +33,7 @@
     { id: 'contact',  label: 'تواصل',    href: 'index.html#contact' }
   ];
 
-  var PRODUCT_PAGES = /(netflix|chatgpt|canva|capcut|shahid|claude|gemini|snapchat|xbox-pc|primevideo|youtube|starzplay|crunchyroll|office2021|office2024|microsoft365|windows|disney|spotify|kaspersky|iptv)\.html$/;
+  var PRODUCT_PAGES = /(netflix|chatgpt|canva|capcut|shahid|claude|gemini|snapchat|xbox-pc|primevideo|youtube|starzplay|crunchyroll|office2021|microsoft365|windows|disney|spotify|kaspersky|iptv)\.html$/;
 
   function currentTab() {
     var path = location.pathname.split('/').pop() || 'index.html';
