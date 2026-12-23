@@ -63,3 +63,13 @@ body.light .pc-price-pill.pc-soldout-pill{color:#b91c1c !important}
 .po-soldout{margin:0 0 14px;padding:12px 14px;border-radius:14px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#f87171;font-weight:700;font-size:14px;line-height:1.7}
 body.light .po-soldout{color:#b91c1c}
 .pm-form button[type="submit"][disabled]{opacity:.6;cursor:not-allowed}
+
+/* 10) Discounts */
+.pc-old{opacity:.55;text-decoration:line-through;font-weight:600;font-size:.72em;margin-inline-end:4px}
+.pc-tags{display:flex;gap:6px;align-items:center}
+.pc-disc-tag{background:linear-gradient(135deg,#ef4444,#f97316);color:#fff;font-weight:800;font-size:12px;padding:4px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 16px rgba(239,68,68,.35)}
+.price .pc-old{display:block;font-size:.6em;line-height:1.1;margin:0 0 2px;white-space:nowrap}
+.pm-price .pc-old{display:inline-block;font-size:.5em;margin:0 0 0 8px}
+.pc-footer .price{white-space:nowrap}
+.pc-footer .pc-order{white-space:nowrap}
+.pc-footer{flex-wrap:wrap;gap:10px}

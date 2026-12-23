@@ -15,6 +15,19 @@
     return String(svg || '').replace(/<\s*script[\s\S]*?<\s*\/\s*script\s*>/gi, '').replace(/\son\w+\s*=\s*("[^"]*"|'[^']*')/gi, '');
   }
   function flexy(p) { return Math.round((Number(p) * 1.2) / 10) * 10; }
+  /* discount: { type: 'percent' | 'amount', value, endsAt: 'YYYY-MM-DD' (optional) } */
+  function discActive(d) {
+    if (!d || !(Number(d.value) > 0) || (d.type !== 'percent' && d.type !== 'amount')) return false;
+    if (d.endsAt) { var e = new Date(d.endsAt + 'T23:59:59'); if (!isNaN(e) && Date.now() > e.getTime()) return false; }
+    return true;
+  }
+  function finalPrice(price, d) {
+    price = Number(price);
+    if (!discActive(d)) return price;
+    var f = d.type === 'percent' ? Math.round(price * (1 - Math.min(Number(d.value), 95) / 100) / 10) * 10 : price - Number(d.value);
+    return f > 0 && f < price ? Math.round(f) : price;
+  }
+  function discLabel(d) { return d.type === 'percent' ? '-' + Number(d.value) + '%' : '-' + Number(d.value) + ' دج'; }
   function pageId() {
     var m = location.pathname.split('/').pop().replace(/\.html?$/i, '');
     if (m === 'product') return new URLSearchParams(location.search).get('id') || '';
@@ -30,7 +43,8 @@
       features: Array.isArray(d.features) ? d.features.filter(Boolean) : [],
       durations: durs, color: d.color || '#3B82F6', icon: d.icon || '',
       status: d.status === 'soldout' || d.status === 'hidden' ? d.status : 'available',
-      order: Number(d.order) || 0, page: d.page || '', image: d.image || ''
+      order: Number(d.order) || 0, page: d.page || '', image: d.image || '', hasImage: !!d.hasImage,
+      discount: d.discount && typeof d.discount === 'object' ? d.discount : null
     };
   }
 
@@ -64,30 +78,35 @@
   }
 
   /* ---------------------------------------------------------------- index */
-  function priceHtml(price, label) { return esc(price) + ' <small>دج / ' + esc(label) + '</small>'; }
+  function priceHtml(price, label, old) {
+    var o = old && Number(old) > Number(price) ? '<s class="pc-old">' + esc(old) + '</s> ' : '';
+    return o + esc(price) + ' <small>دج / ' + esc(label) + '</small>';
+  }
 
   function cardHtml(p) {
     var sold = p.status === 'soldout';
     var first = p.durations[0] || { label: '', price: 0 };
+    var on = discActive(p.discount), fp = finalPrice(first.price, p.discount);
     var href = p.page || ('product.html?id=' + encodeURIComponent(p.id));
     var pill = sold ? '<span class="pc-price-pill pc-soldout-pill">نفد المخزون</span>' :
       (p.pill ? '<span class="pc-price-pill">' + esc(p.pill) + '</span>' : '');
+    if (on && !sold) pill = '<span class="pc-tags"><span class="pc-disc-tag">' + esc(discLabel(p.discount)) + '</span>' + pill + '</span>';
     var durs = '';
     if (p.durations.length > 1) {
       durs = '<div class="pc-duration" role="group" aria-label="اختر مدة الاشتراك">' + p.durations.map(function (d, i) {
-        return '<button type="button" class="pc-duration-btn' + (i === 0 ? ' active' : '') + '" data-price="' + esc(d.price) + '" data-label="' + esc(d.label) + '">' + esc(d.label) + '</button>';
+        return '<button type="button" class="pc-duration-btn' + (i === 0 ? ' active' : '') + '" data-price="' + esc(finalPrice(d.price, p.discount)) + '" data-old="' + esc(d.price) + '" data-label="' + esc(d.label) + '">' + esc(d.label) + '</button>';
       }).join('') + '</div>';
     }
     var cta = sold ? '<span class="pc-order is-disabled" aria-disabled="true">نفد المخزون</span>' :
       '<a href="' + esc(href) + '" class="pc-order">اطلب الآن ←</a>';
     return '<div class="product-card pc-dyn' + (sold ? ' pc-soldout' : '') + '" data-id="' + esc(p.id) + '" data-category="' + esc(p.category) +
-      '" data-price="' + esc(first.price) + '" style="--pc-glow:' + esc(p.color) + ';">' +
+      '" data-price="' + esc(fp) + '" style="--pc-glow:' + esc(p.color) + ';">' +
       '<div class="pc-top"><div class="pc-badge" style="background:' + esc(p.color) + ';"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + safeIcon(p.icon) + '</svg></div>' + pill + '</div>' +
       '<h3>' + esc(p.name) + '</h3>' +
       (p.desc ? '<p class="desc">' + esc(p.desc) + '</p>' : '') +
       (p.features.length ? '<ul class="pc-features">' + p.features.map(function (f) { return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') +
       durs +
-      '<div class="pc-footer"><div class="price">' + priceHtml(first.price, first.label) + '</div>' + cta + '</div></div>';
+      '<div class="pc-footer"><div class="price">' + priceHtml(fp, first.label, on ? first.price : 0) + '</div>' + cta + '</div></div>';
   }
 
   var indexBound = false;
@@ -114,7 +133,7 @@
       card.querySelectorAll('.pc-duration-btn').forEach(function (b) { b.classList.remove('active'); });
       btn.classList.add('active');
       var price = card.querySelector('.pc-footer .price');
-      if (price) price.innerHTML = priceHtml(btn.dataset.price, btn.dataset.label);
+      if (price) price.innerHTML = priceHtml(btn.dataset.price, btn.dataset.label, btn.dataset.old);
       card.setAttribute('data-price', btn.dataset.price);
     });
     document.querySelectorAll('#categoryFilterBar .category-item').forEach(function (b) {
@@ -142,6 +161,32 @@
       if (banner) banner.remove();
     }
   }
+  /* promo image uploaded from the dashboard (stored in productImages/{id}, never loaded on the index) */
+  function promoEl(form, create) {
+    var el = document.getElementById('poPromo') || form.querySelector('img[src*="promo"]');
+    if (!el && create) {
+      el = document.createElement('img');
+      el.id = 'poPromo';
+      el.style.cssText = 'width:100%;display:block;margin-bottom:8px;';
+      form.insertBefore(el, form.firstChild);
+    }
+    return el;
+  }
+  function loadPromo(p) {
+    var form = document.getElementById('poForm'); if (!form) return;
+    var el = promoEl(form, false);
+    if (p.image && !p.hasImage) { el = promoEl(form, true); el.src = p.image; el.alt = p.name; el.hidden = false; return; }
+    if (!p.hasImage) { if (el && el.id === 'poPromo' && !el.getAttribute('src')) el.hidden = true; return; }
+    withDb(function (db) {
+      db.collection('productImages').doc(p.id).get().then(function (doc) {
+        var data = doc.exists && doc.data().data;
+        if (!data) return;
+        el = promoEl(form, true);
+        el.src = data; el.alt = p.name; el.hidden = false;
+        el.style.borderRadius = '3.2% / 6.4%';
+      }).catch(function () {});
+    });
+  }
   var guardAdded = false;
   function guardForm(form) {
     if (!form || guardAdded) return;
@@ -150,9 +195,9 @@
       if (form.dataset.soldout === '1') { e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
   }
-  function showPrice(price, label) {
+  function showPrice(price, label, old) {
     var pe = document.getElementById('poPriceValue');
-    if (pe) pe.innerHTML = priceHtml(price, label);
+    if (pe) pe.innerHTML = priceHtml(price, label, old);
     var fe = document.getElementById('poFlexyValue');
     if (fe) fe.innerHTML = '📱 السعر عبر فليكسي Djezzy (+20%): <b>' + flexy(price) + ' دج</b>';
     if (window.__setProduct) window.__setProduct(null, price);
@@ -173,8 +218,6 @@
       if (grid) grid.style.setProperty('--pc-glow', p.color);
       var badge = info.querySelector('.pc-badge');
       if (badge) { badge.style.background = p.color; var sv = badge.querySelector('svg'); if (sv) sv.innerHTML = safeIcon(p.icon); }
-      var promo = document.getElementById('poPromo');
-      if (promo) { if (p.image) { promo.src = p.image; promo.alt = p.name; promo.hidden = false; } else promo.hidden = true; }
     }
     var desc = info.querySelector('p.desc');
     if (desc && p.desc) desc.textContent = p.desc;
@@ -197,7 +240,7 @@
         }
         group.style.display = '';
         group.innerHTML = p.durations.map(function (d, i) {
-          return '<button type="button" class="pc-duration-btn po-duration-btn' + (i === 0 ? ' active' : '') + '" data-price="' + esc(d.price) + '" data-label="' + esc(d.label) + '">' + esc(d.label) + '</button>';
+          return '<button type="button" class="pc-duration-btn po-duration-btn' + (i === 0 ? ' active' : '') + '" data-price="' + esc(finalPrice(d.price, p.discount)) + '" data-old="' + esc(d.price) + '" data-label="' + esc(d.label) + '">' + esc(d.label) + '</button>';
         }).join('');
         if (!group.__petya) {
           group.__petya = true;
@@ -205,15 +248,17 @@
             var b = e.target.closest('.po-duration-btn'); if (!b) return;
             group.querySelectorAll('.po-duration-btn').forEach(function (x) { x.classList.remove('active'); });
             b.classList.add('active');
-            showPrice(Number(b.dataset.price), b.dataset.label);
+            showPrice(Number(b.dataset.price), b.dataset.label, Number(b.dataset.old));
           });
         }
       } else if (group) {
         group.innerHTML = '';
         group.style.display = 'none';
       }
-      showPrice(p.durations[0].price, p.durations[0].label);
+      var d0 = p.durations[0], f0 = finalPrice(d0.price, p.discount);
+      showPrice(f0, d0.label, discActive(p.discount) ? d0.price : 0);
     }
+    loadPromo(p);
     setSoldOut(form, p.status !== 'available');
   }
 
@@ -226,7 +271,7 @@
     if (sec) sec.hidden = false;
     box.innerHTML = items.map(function (p) {
       var href = p.page || ('product.html?id=' + encodeURIComponent(p.id));
-      return '<a class="product-card rp-card" href="' + esc(href) + '" style="--pc-glow:' + esc(p.color) + ';"><div class="pc-top"><div class="pc-badge" style="background:' + esc(p.color) + ';"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + safeIcon(p.icon) + '</svg></div>' + (p.pill ? '<span class="pc-price-pill">' + esc(p.pill) + '</span>' : '') + '</div><h3>' + esc(p.name) + '</h3><p class="desc">' + esc(p.desc) + '</p><div class="pc-footer"><div class="price">' + priceHtml(p.durations[0].price, p.durations[0].label) + '</div><span class="pc-order">اطلب الآن ←</span></div></a>';
+      return '<a class="product-card rp-card" href="' + esc(href) + '" style="--pc-glow:' + esc(p.color) + ';"><div class="pc-top"><div class="pc-badge" style="background:' + esc(p.color) + ';"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + safeIcon(p.icon) + '</svg></div>' + (p.pill ? '<span class="pc-price-pill">' + esc(p.pill) + '</span>' : '') + '</div><h3>' + esc(p.name) + '</h3><p class="desc">' + esc(p.desc) + '</p><div class="pc-footer"><div class="price">' + priceHtml(finalPrice(p.durations[0].price, p.discount), p.durations[0].label, discActive(p.discount) ? p.durations[0].price : 0) + '</div><span class="pc-order">اطلب الآن ←</span></div></a>';
     }).join('');
   }
 
@@ -239,7 +284,7 @@
       if (!p) return;
       if (p.status === 'hidden') { a.remove(); return; }
       var price = a.querySelector('.price');
-      if (price && p.durations.length) price.innerHTML = priceHtml(p.durations[0].price, p.durations[0].label);
+      if (price && p.durations.length) price.innerHTML = priceHtml(finalPrice(p.durations[0].price, p.discount), p.durations[0].label, discActive(p.discount) ? p.durations[0].price : 0);
       var pill = a.querySelector('.pc-price-pill');
       if (p.status === 'soldout') {
         if (!pill) { pill = document.createElement('span'); pill.className = 'pc-price-pill'; var top = a.querySelector('.pc-top'); if (top) top.appendChild(pill); }
@@ -279,5 +324,5 @@
     }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();
-  window.PetyaCatalog = { fetchAll: fetchAll, normalize: normalize };
+  window.PetyaCatalog = { fetchAll: fetchAll, normalize: normalize, finalPrice: finalPrice, discActive: discActive };
 })();
