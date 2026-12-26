@@ -68,6 +68,16 @@
     if (bs) o.push('html .pc-order,html .pc-duration-btn,html .btn-primary,html .btn-ghost,html .btn{border-radius:' + bs + ' !important}');
     if (d.showFeatures === false) o.push('html .product-card .pc-features{display:none !important}');
     if (d.showPill === false) o.push('html .product-card .pc-price-pill:not(.pc-soldout-pill){display:none !important}');
+    /* show / hide sections (and their links in the menu) */
+    var SECTIONS = { showStats: '.hero-stats', showTrust: '.trust-row', showMarquee: '.marquee-wrap', showPayments: '.payment-methods', showWhy: '#why', showHow: '#how', showFaq: '#faq', showContact: '#contact' };
+    var LINKS = { showWhy: '#why', showHow: '#how', showFaq: '#faq', showContact: '#contact' };
+    Object.keys(SECTIONS).forEach(function (k) {
+      if (d[k] === false) {
+        o.push('html body ' + SECTIONS[k] + '{display:none !important}');
+        if (LINKS[k]) o.push('html body li:has(>a[href$="' + LINKS[k] + '"]){display:none !important}');
+      }
+    });
+    if (d.btnStyle === 'solid') o.push('html body .btn-primary{background:var(--accent) !important;box-shadow:0 10px 26px ' + alpha(ac || 'var(--accent)', 0.35) + ' !important}');
     return o.join('\n');
   }
 
@@ -87,16 +97,98 @@
     fontLink(d && d.font);
   }
 
+  /* ---------- texts, announcement bar, contact links (DOM) ---------- */
+  function setText(el, val) {
+    if (!el) return;
+    if (el.dataset.po === undefined) el.dataset.po = el.textContent;
+    el.textContent = val ? val : el.dataset.po;
+  }
+  function handle(v) { return String(v || '').trim().replace(/^https?:\/\/(www\.)?(t\.me|telegram\.me|instagram\.com)\//i, '').replace(/^@/, '').replace(/\/.*$/, '').replace(/\?.*$/, ''); }
+  function waHref(v) {
+    v = String(v || '').trim(); if (!v) return '';
+    if (/^https?:\/\//i.test(v)) return v;
+    var n = v.replace(/[^\d]/g, ''); if (n.charAt(0) === '0') n = '213' + n.slice(1);
+    return n ? 'https://wa.me/' + n : '';
+  }
+  function content(d) {
+    d = d || {};
+    var hero = document.querySelector('.hero');
+    if (hero) {
+      setText(hero.querySelector('.eyebrow'), d.heroEyebrow);
+      var l1 = hero.querySelector('.hero-line1');
+      if (l1) {
+        var g = l1.querySelector('.grad');
+        if (l1.dataset.po === undefined) { l1.dataset.po = (l1.firstChild && l1.firstChild.nodeType === 3 ? l1.firstChild.nodeValue : ''); }
+        if (l1.firstChild && l1.firstChild.nodeType === 3) l1.firstChild.nodeValue = d.heroLine1 ? d.heroLine1 + ' ' : l1.dataset.po;
+        setText(g, d.heroGrad);
+      }
+      setText(hero.querySelector('.hero-line2'), d.heroLine2);
+      setText(hero.querySelector('.lead'), d.heroLead);
+      var b = hero.querySelectorAll('.hero-actions a');
+      setText(b[0], d.heroBtn1); setText(b[1], d.heroBtn2);
+    }
+    /* announcement bar */
+    var bar = document.getElementById('petya-announce');
+    if (d.announceOn && d.announceText) {
+      if (!bar) { bar = document.createElement('div'); bar.id = 'petya-announce'; document.body.insertBefore(bar, document.body.firstChild); }
+      bar.style.cssText = 'background:' + (hex(d.announceBg) || '#3B82F6') + ';color:' + (hex(d.announceFg) || '#fff') + ';text-align:center;padding:9px 16px;font-size:14px;font-weight:700;line-height:1.6;position:relative;z-index:120';
+      bar.innerHTML = '';
+      var node;
+      if (d.announceLink) { node = document.createElement('a'); node.href = d.announceLink; node.style.cssText = 'color:inherit;text-decoration:underline;text-underline-offset:3px'; }
+      else node = document.createElement('span');
+      node.textContent = d.announceText; bar.appendChild(node);
+    } else if (bar) bar.remove();
+    /* contact links (static links in the page) */
+    document.querySelectorAll('a[href]').forEach(function (a) {
+      var h = a.dataset.po || a.getAttribute('href') || '', key = null;
+      if (/wa\.me\//i.test(h)) key = 'whatsapp';
+      else if (/t\.me\/petyaservice/i.test(h)) key = 'telegramSupport';
+      else if (/t\.me\/petyastoredz/i.test(h)) key = 'telegramChannel';
+      else if (/instagram\.com\/petya/i.test(h)) key = 'instagram';
+      else if (/^mailto:/i.test(h)) key = 'email';
+      if (!key) return;
+      if (a.dataset.po === undefined) a.dataset.po = h;
+      var v = d[key], href = h, user = null;
+      if (v) {
+        if (key === 'whatsapp') href = waHref(v) || h;
+        else if (key === 'email') href = 'mailto:' + String(v).trim();
+        else { user = handle(v); if (user) href = key === 'instagram' ? 'https://www.instagram.com/' + user + '/' : 'https://t.me/' + user; }
+      }
+      a.setAttribute('href', href);
+      var w = document.createTreeWalker(a, NodeFilter.SHOW_TEXT, null);
+      var n;
+      while ((n = w.nextNode())) {
+        var tx = n.nodeValue.trim();
+        if (n.__po === undefined && ((key === 'email' && /@[\w.-]+\.\w+/.test(tx)) || ((key === 'telegramSupport' || key === 'telegramChannel' || key === 'instagram') && /^@[\w.]+$/.test(tx)))) n.__po = n.nodeValue;
+        if (n.__po !== undefined) {
+          if (key === 'email') n.nodeValue = v ? String(v).trim() : n.__po;
+          else n.nodeValue = user ? '@' + user : n.__po;
+        }
+      }
+    });
+  }
+  function whenReady(fn) { if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', fn); else fn(); }
+
   function readCache() { try { return JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { return null; } }
   function writeCache(d) { try { if (d && Object.keys(d).length) localStorage.setItem(KEY, JSON.stringify(d)); else localStorage.removeItem(KEY); } catch (e) {} }
 
   var preview = window.self !== window.top;
   var c = readCache();
   if (c && !preview) apply(c);
+  function defaultTheme(d, now) {
+    try {
+      if (d && (d.theme === 'light' || d.theme === 'dark') && !localStorage.getItem('petya-theme')) {
+        localStorage.setItem('petya-theme', d.theme);
+        if (now && document.body) document.body.classList.toggle('light', d.theme === 'light');   /* first visit: apply right away */
+      }
+    } catch (e) {}
+  }
+  if (c && !preview) defaultTheme(c);
 
+  if (c && !preview) whenReady(function () { content(c); });
   if (preview) {
     window.addEventListener('message', function (e) {
-      if (e.data && e.data.type === 'petya-design-preview') apply(e.data.design || {});
+      if (e.data && e.data.type === 'petya-design-preview') { apply(e.data.design || {}); whenReady(function () { content(e.data.design || {}); }); }
     });
     return;
   }
@@ -111,7 +203,7 @@
     withDb(function (db) {
       db.collection('settings').doc('design').get().then(function (doc) {
         var d = doc.exists ? doc.data() : {};
-        writeCache(d); apply(d);
+        writeCache(d); apply(d); defaultTheme(d, true); content(d);
       }).catch(function () {});
     });
   }

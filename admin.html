@@ -255,6 +255,27 @@ img.logo{background:none!important;border-radius:0}[data-theme=light] img.logo{f
 .ds-frame-box.mob iframe{width:390px;max-width:100%}
 .ds-save{position:sticky;bottom:10px;display:flex;gap:10px;flex-wrap:wrap;padding:10px;border-radius:16px;background:var(--bg);border:1px solid var(--line);box-shadow:0 10px 30px rgba(0,0,0,.25)}
 @media(max-width:980px){.ds-wrap{grid-template-columns:1fr}.ds-prev{position:static}.ds-frame-box iframe{height:560px}}
+/* order check view */
+#chkView{display:none}
+#app[data-v=check] #chkView{display:block}
+#app[data-v=check] .stats,#app[data-v=check] .grid,#app[data-v=check] .home,#app[data-v=check] .greet{display:none!important}
+.ck-box{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.ck-box input{flex:1 1 240px;font-family:inherit;font-size:16px;font-weight:700;letter-spacing:1px;color:var(--text);background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:13px 16px;outline:none;text-transform:uppercase}
+.ck-box input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(61,107,255,.18)}
+.ck-card{border:1px solid var(--line);border-inline-start:5px solid var(--c,#94a3b8);border-radius:18px;background:var(--card2);padding:16px;margin-bottom:14px}
+.ck-st{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.ck-st>div{flex:1}.ck-st small{display:block;color:var(--faint);font-size:12px}.ck-st b{font-size:20px;color:var(--c)}
+.ck-ic{font-size:30px}
+.ck-tl{list-style:none;margin:14px 0;padding:0;border-top:1px dashed var(--line)}
+.ck-tl li{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:13.5px}
+.ck-tl li i{width:10px;height:10px;border-radius:50%;flex:none}
+.ck-tl li span{flex:1}.ck-tl li em{color:var(--faint);font-style:normal;font-size:12px}
+.ck-h3{margin:22px 0 10px;font-size:15px}
+.ck-card .acts{margin-top:12px}
+
+.ds-form input[type=text],.ds-form textarea{font-family:inherit;font-size:14px;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:9px 12px;width:100%;outline:none}
+.ds-form textarea{resize:vertical;line-height:1.7}
+.ds-form input[type=text]:focus,.ds-form textarea:focus{border-color:var(--accent)}
 
 </style>
 <link rel="manifest" href="admin-manifest.json">
@@ -281,7 +302,7 @@ img.logo{background:none!important;border-radius:0}[data-theme=light] img.logo{f
 <symbol id="i-msg" viewBox="0 0 24 24"><path d="M21 12a8 8 0 01-11.5 7.2L3 21l1.8-5.5A8 8 0 1121 12z"/></symbol>
 <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 10v6M14 10v6"/></symbol>
 <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></symbol>
-<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.5-1.5-.5-2.3c0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="8" r="1"/></symbol></defs></svg>
+<symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></symbol><symbol id="i-brush" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 2-2s-.5-1.5-.5-2.3c0-1 .8-1.7 1.8-1.7H17a4 4 0 0 0 4-4c0-4.4-4-8-9-8Z"/><circle cx="8" cy="11" r="1"/><circle cx="12" cy="8" r="1"/></symbol><symbol id="i-scan" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></symbol></defs></svg>
 
 <div id="login" class="center">
   <div class="box">
@@ -297,7 +318,7 @@ img.logo{background:none!important;border-radius:0}[data-theme=light] img.logo{f
 <div id="app" class="hide loading" data-v="home">
   <header>
     <div class="brand"><img class="logo" alt="Petya" src="data:image/webp;base64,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"><span>لوحة التحكم</span><span class="pill" id="pill"><span class="dot"></span>مباشر</span></div>
-    <nav id="nav"><button class="on" data-v="home"><svg class="ic"><use href="#i-home"/></svg> نظرة عامة</button><button data-v="orders"><svg class="ic"><use href="#i-box"/></svg> الطلبات <em id="nBadge" class="hide">0</em></button><button data-v="people"><svg class="ic"><use href="#i-user"/></svg> الحسابات وتسجيل الدخول</button><button data-v="products"><svg class="ic"><use href="#i-tag"/></svg> المنتجات</button><button data-v="design"><svg class="ic"><use href="#i-brush"/></svg> التصميم</button></nav>
+    <nav id="nav"><button class="on" data-v="home"><svg class="ic"><use href="#i-home"/></svg> نظرة عامة</button><button data-v="orders"><svg class="ic"><use href="#i-box"/></svg> الطلبات <em id="nBadge" class="hide">0</em></button><button data-v="people"><svg class="ic"><use href="#i-user"/></svg> الحسابات وتسجيل الدخول</button><button data-v="products"><svg class="ic"><use href="#i-tag"/></svg> المنتجات</button><button data-v="design"><svg class="ic"><use href="#i-brush"/></svg> التصميم</button><button data-v="check"><svg class="ic"><use href="#i-scan"/></svg> فحص طلب</button></nav>
     <div class="tools">
       <button class="chip" id="themeBtn" onclick="toggleTheme()"><svg class="ic i-moon"><use href="#i-moon"/></svg><svg class="ic i-sun"><use href="#i-sun"/></svg></button>
       <button class="chip" id="soundBtn"><svg class="ic"><use href="#i-bell"/></svg></button>
@@ -342,6 +363,13 @@ img.logo{background:none!important;border-radius:0}[data-theme=light] img.logo{f
       <div class="ds-wrap"><div class="ds-form" id="dsForm"></div>
         <div class="ds-prev"><div class="ds-prev-bar"><b>معاينة مباشرة للمتجر</b><button class="pv-btn ghost" data-dev="desk">🖥️ حاسوب</button><button class="pv-btn ghost" data-dev="mob">📱 هاتف</button></div>
         <div class="ds-frame-box" id="dsBox"><iframe id="dsFrame" src="index.html#products" title="معاينة"></iframe></div></div></div>
+    </section>
+    <section id="chkView" class="panel">
+      <div class="pv-top"><h2>فحص طلب</h2></div>
+      <p class="pv-hint" style="margin:-6px 0 14px">اكتب رقم الطلب كما يظهر للعميل (مثل A1B2C3) لتعرف هل هو مكتمل أو ملغي أو قيد المعالجة أو محذوف.</p>
+      <div class="ck-box"><input id="ckQ" dir="ltr" placeholder="A1B2C3" autocomplete="off" spellcheck="false"><button class="pv-btn" id="ckGo">🔎 فحص</button></div>
+      <div id="ckRes"></div>
+      <h3 class="ck-h3">آخر الطلبات المحذوفة</h3><div id="ckDel"><div class="sk"></div></div>
     </section>
   </main>
 </div>
@@ -494,13 +522,16 @@ function renderOrders(){
 async function setStatus(id,st,el){
   if(st==='cancelled'&&!confirm('إلغاء هذا الطلب؟')){ renderOrders(); return; }
   el.disabled=true;
-  try{ await db.collection('orders').doc(id).update({status:st,statusUpdatedAt:firebase.firestore.FieldValue.serverTimestamp()}); }
+  try{ await db.collection('orders').doc(id).update({status:st,statusUpdatedAt:firebase.firestore.FieldValue.serverTimestamp(),history:firebase.firestore.FieldValue.arrayUnion({s:st,at:firebase.firestore.Timestamp.now(),by:(auth.currentUser&&auth.currentUser.email)||'المشرف'})}); }
   catch(err){ alert('تعذّر تغيير الحالة: '+err.code); el.disabled=false; renderOrders(); }
 }
 async function delOrder(id,el){
   if(!confirm('حذف هذا الطلب نهائياً؟\nلا يمكن التراجع عن هذه العملية.')) return;
   el.disabled=true;
-  try{ await db.collection('orders').doc(id).delete(); toast('تم حذف الطلب'); }
+  try{
+    const o=orders.find(x=>x.id===id)||{};
+    try{ await db.collection('orderLog').doc(id).set({id,number:id.slice(0,6).toUpperCase(),product:o.product||'',duration:o.duration||'',total:o.total||'',name:o.name||o.accountName||'',phone:o.phone||'',status:o.status||'new',createdAt:o.createdAt||null,deletedAt:firebase.firestore.FieldValue.serverTimestamp(),deletedBy:(auth.currentUser&&auth.currentUser.email)||''}); }catch(_){}
+    await db.collection('orders').doc(id).delete(); toast('تم حذف الطلب'); }
   catch(err){ alert('تعذّر الحذف: '+err.code+'\nتأكد من تحديث قواعد Firestore (allow delete للمشرف).'); el.disabled=false; }
 }
 $('orders').onclick=e=>{
@@ -607,6 +638,10 @@ match /productImages/{id} {
 match /settings/{id} {
   allow read: if true;
   allow write: if request.auth != null
+    && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+}
+match /orderLog/{id} {
+  allow read, write: if request.auth != null
     && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
 }`;
 function dActive(d){ if(!d||!(Number(d.value)>0)||(d.type!=='percent'&&d.type!=='amount')) return false; if(d.endsAt){const e=new Date(d.endsAt+'T23:59:59'); if(!isNaN(e)&&Date.now()>e.getTime()) return false;} return true; }
@@ -820,7 +855,8 @@ async function pvRemove(){
 }
 
 /* ===== Store design (Firestore: settings/design) ===== */
-const DS_DEF={accent:'#3B82F6',accent2:'#22D3EE',bgDark:'#0B1526',bgLight:'#EAF3FF',font:'IBM Plex Sans Arabic',radius:'normal',aurora:true,auroraStrength:100,cardStyle:'glass',cardRadius:26,cardGlow:100,cols:3,btnShape:'pill',showFeatures:true,showPill:true};
+const DS_DEF={accent:'#3B82F6',accent2:'#22D3EE',bgDark:'#0B1526',bgLight:'#EAF3FF',font:'IBM Plex Sans Arabic',radius:'normal',aurora:true,auroraStrength:100,cardStyle:'glass',cardRadius:26,cardGlow:100,cols:3,btnShape:'pill',showFeatures:true,showPill:true,theme:'auto',btnStyle:'gradient',announceOn:false,announceText:'',announceLink:'',announceBg:'#3B82F6',announceFg:'#FFFFFF',showStats:true,showTrust:true,showMarquee:true,showPayments:true,showWhy:true,showHow:true,showFaq:true,showContact:true,heroEyebrow:'',heroLine1:'',heroGrad:'',heroLine2:'',heroLead:'',heroBtn1:'',heroBtn2:'',whatsapp:'',telegramSupport:'',telegramChannel:'',instagram:'',email:''};
+const DS_TEXT=['announceText','announceLink','heroEyebrow','heroLine1','heroGrad','heroLine2','heroLead','heroBtn1','heroBtn2','whatsapp','telegramSupport','telegramChannel','instagram','email'];
 const DS_FONTS={'IBM Plex Sans Arabic':'400;500;600;700','Cairo':'400;500;600;700;800','Tajawal':'400;500;700;800','Almarai':'400;700;800','Noto Kufi Arabic':'400;500;600;700','Readex Pro':'400;500;600;700','Changa':'400;500;600;700;800','El Messiri':'400;500;600;700','Rubik':'400;500;600;700;800','Reem Kufi':'400;500;600;700','Baloo Bhaijaan 2':'400;500;600;700;800','Lemonada':'400;500;600;700','Amiri':'400;700'};
 let DS={}, dsDirty=false, dsBuilt=false, dsErr=null;
 const dsv=k=>DS[k]!==undefined?DS[k]:DS_DEF[k];
@@ -858,6 +894,43 @@ function dsBuild(){
     <label class="ds-chk"><input type="checkbox" data-k="showFeatures"> إظهار قائمة المميزات</label>
     <label class="ds-chk"><input type="checkbox" data-k="showPill"> إظهار الشارة الصغيرة</label>
   </fieldset>
+  <fieldset><legend>📝 نصوص الصفحة الرئيسية</legend>
+    <label>الشارة العلوية</label><input type="text" data-k="heroEyebrow" placeholder="متجر رقمي جزائري موثوق">
+    <label>العنوان — السطر الأول</label><input type="text" data-k="heroLine1" placeholder="منتجاتك الرقمية">
+    <label>الكلمة الملوّنة</label><input type="text" data-k="heroGrad" placeholder="المفضلة">
+    <label>العنوان — السطر الثاني</label><input type="text" data-k="heroLine2" placeholder="لتلبية جميع احتياجاتك">
+    <label>الوصف</label><textarea data-k="heroLead" rows="3" placeholder="اتركه فارغاً للنص الأصلي"></textarea>
+    <div class="ds-c2"><div><label>زر 1</label><input type="text" data-k="heroBtn1" placeholder="ابدأ التسوق"></div><div><label>زر 2</label><input type="text" data-k="heroBtn2" placeholder="كيف أطلب؟"></div></div>
+    <p class="pv-hint">اترك أي حقل فارغاً ليبقى النص الأصلي.</p>
+  </fieldset>
+  <fieldset><legend>📢 شريط الإعلان العلوي</legend>
+    <label class="ds-chk"><input type="checkbox" data-k="announceOn"> تفعيل الشريط في كل صفحات الموقع</label>
+    <label>نص الإعلان</label><input type="text" data-k="announceText" placeholder="🔥 تخفيضات نهاية السنة — خصم 20% على كل الاشتراكات">
+    <label>رابط عند الضغط (اختياري)</label><input type="text" dir="ltr" data-k="announceLink" placeholder="https://...">
+    <div class="ds-c2"><div><label>لون الخلفية</label><input type="color" data-k="announceBg"></div><div><label>لون النص</label><input type="color" data-k="announceFg"></div></div>
+  </fieldset>
+  <fieldset><legend>👁️ إظهار / إخفاء الأقسام</legend>
+    <label class="ds-chk"><input type="checkbox" data-k="showStats"> الإحصائيات تحت أزرار البداية</label>
+    <label class="ds-chk"><input type="checkbox" data-k="showTrust"> شارات الثقة (دفع آمن، تفعيل فوري...)</label>
+    <label class="ds-chk"><input type="checkbox" data-k="showMarquee"> شريط الشعارات المتحرك</label>
+    <label class="ds-chk"><input type="checkbox" data-k="showPayments"> طرق الدفع المتاحة</label>
+    <label class="ds-chk"><input type="checkbox" data-k="showWhy"> قسم "لماذا نحن"</label>
+    <label class="ds-chk"><input type="checkbox" data-k="showHow"> قسم "طريقة الطلب"</label>
+    <label class="ds-chk"><input type="checkbox" data-k="showFaq"> الأسئلة الشائعة</label>
+    <label class="ds-chk"><input type="checkbox" data-k="showContact"> قسم التواصل</label>
+  </fieldset>
+  <fieldset><legend>🌗 المظهر والأزرار</legend>
+    <label>الوضع الافتراضي للزوار الجدد</label>${sel('theme',[['auto','حسب اختيار الزائر (افتراضي)'],['dark','داكن'],['light','فاتح']])}
+    <label>الأزرار الرئيسية</label>${sel('btnStyle',[['gradient','متدرّجة اللون'],['solid','لون واحد صلب']])}
+  </fieldset>
+  <fieldset><legend>📞 روابط وبيانات التواصل</legend>
+    <label>واتساب (رقم أو رابط)</label><input type="text" dir="ltr" data-k="whatsapp" placeholder="0555123456 أو https://wa.me/...">
+    <label>تيليجرام — الدعم</label><input type="text" dir="ltr" data-k="telegramSupport" placeholder="petyaservice">
+    <label>تيليجرام — القناة</label><input type="text" dir="ltr" data-k="telegramChannel" placeholder="petyastoredz">
+    <label>إنستغرام</label><input type="text" dir="ltr" data-k="instagram" placeholder="petya.store.dz">
+    <label>البريد الإلكتروني</label><input type="text" dir="ltr" data-k="email" placeholder="name@gmail.com">
+    <p class="pv-hint">تُحدَّث الروابط والمعرّفات الظاهرة في الصفحات (التذييل، قسم التواصل، أزرار الدعم).</p>
+  </fieldset>
   <div class="ds-save"><button class="pv-btn" id="dsSave">حفظ ونشر التصميم</button><button class="pv-btn danger" id="dsReset">استعادة التصميم الأصلي</button></div>
   <p class="pv-hint" id="dsMsg"></p>`;
 }
@@ -865,7 +938,7 @@ function dsFill(){
   dsBuild(); const f=$('dsForm'); if(!f) return;
   f.querySelectorAll('[data-k]').forEach(el=>{
     const k=el.dataset.k, v=dsv(k);
-    if(el.type==='checkbox') el.checked=v!==false; else el.value=String(v);
+    if(el.type==='checkbox') el.checked=(k==='announceOn'?v===true:v!==false); else el.value=String(v==null?'':v);
   });
   dsSample();
   $('dsMsg').textContent=dsErr?('تعذّر قراءة/حفظ التصميم ('+(dsErr.code||'')+') — أضف قواعد Firestore الخاصة بالإعدادات (انسخها من تبويب المنتجات).'):(Object.keys(DS).length?'التصميم المخصص مفعّل على الموقع.':'يعمل الموقع بتصميمه الأصلي. غيّر أي خيار لتجربته مباشرة في المعاينة.');
@@ -876,17 +949,19 @@ function dsSample(){
   l.href='https://fonts.googleapis.com/css2?family='+encodeURIComponent(f).replace(/%20/g,'+')+':wght@'+(DS_FONTS[f]||'400;700')+'&display=swap';
   el.style.fontFamily='"'+f+'",sans-serif';
 }
+function dsSet(el){ const k=el.dataset.k, v=dsRead(el); if(v===''||v==null) delete DS[k]; else DS[k]=v; }
 function dsPost(){
   const fr=$('dsFrame'); if(fr&&fr.contentWindow) fr.contentWindow.postMessage({type:'petya-design-preview',design:DS},'*');
 }
 function dsRead(el){
   const k=el.dataset.k;
   if(el.type==='checkbox') return el.checked;
+  if(DS_TEXT.includes(k)) return el.value.trim();
   if(el.type==='range'||k==='cols') return Number(el.value);
   return el.value;
 }
-document.addEventListener('input',e=>{ const el=e.target; if(!el.dataset||!el.dataset.k||!el.closest('#dsForm')) return; dsDirty=true; DS[el.dataset.k]=dsRead(el); if(el.dataset.k==='font') dsSample(); dsPost(); });
-document.addEventListener('change',e=>{ const el=e.target; if(!el.dataset||!el.dataset.k||!el.closest('#dsForm')) return; dsDirty=true; DS[el.dataset.k]=dsRead(el); if(el.dataset.k==='font') dsSample(); dsPost(); });
+document.addEventListener('input',e=>{ const el=e.target; if(!el.dataset||!el.dataset.k||!el.closest('#dsForm')) return; dsDirty=true; dsSet(el); if(el.dataset.k==='font') dsSample(); dsPost(); });
+document.addEventListener('change',e=>{ const el=e.target; if(!el.dataset||!el.dataset.k||!el.closest('#dsForm')) return; dsDirty=true; dsSet(el); if(el.dataset.k==='font') dsSample(); dsPost(); });
 document.addEventListener('click',async e=>{
   const t=e.target.closest('#dsSave,#dsReset,[data-dev]'); if(!t) return;
   if(t.dataset.dev){ $('dsBox').classList.toggle('mob',t.dataset.dev==='mob'); return; }
@@ -901,6 +976,65 @@ document.addEventListener('click',async e=>{
   }
 });
 document.addEventListener('load',e=>{ if(e.target&&e.target.id==='dsFrame') dsPost(); },true);
+
+/* ===== Order check (find an order by its number: done / cancelled / deleted ...) ===== */
+const CK_STATUS={new:['جديد — بانتظار المعالجة','#60a5fa','🆕'],pending:['قيد المعالجة','#fbbf24','⏳'],activated:['تم التفعيل','#34d399','✅'],done:['مكتمل','#34d399','✅'],completed:['مكتمل','#34d399','✅'],received:['تم الاستلام من العميل','#34d399','📦'],cancelled:['ملغي','#fb7185','❌'],deleted:['محذوف نهائياً','#94a3b8','🗑️']};
+let CK_LOG=[];
+function startCheck(){
+  unsubs.push(db.collection('orderLog').orderBy('deletedAt','desc').limit(15).onSnapshot(s=>{ CK_LOG=s.docs.map(d=>d.data()); ckRenderLog(); },e=>{ CK_LOG=null; ckRenderLog(e); }));
+}
+(function(){const _s=window.start; window.start=function(){_s(); startCheck();};})();
+const ckNum=id=>String(id||'').slice(0,6).toUpperCase();
+function ckRenderLog(err){
+  const el=$('ckDel'); if(!el) return;
+  if(CK_LOG===null){ el.innerHTML='<p class="empty">سجل المحذوفات غير مفعّل بعد — أضف قاعدة <b>orderLog</b> في Firestore (انسخ القواعد من تبويب المنتجات).</p>'; return; }
+  el.innerHTML=CK_LOG.map(l=>`<div class="person" data-ckn="${esc(l.number||'')}"><div class="av">🗑️</div><div><div class="top"><b>#${esc(l.number||'')} — ${esc(l.product||'')}</b><span class="tag cancelled">محذوف</span></div><div class="meta"><span>${esc(l.name||'—')}</span><span>حُذف ${when(l.deletedAt)}</span><span>حالته عند الحذف: ${esc((CK_STATUS[l.status]||[l.status])[0])}</span></div></div></div>`).join('')||'<p class="empty">لم تُحذف أي طلبات بعد.</p>';
+}
+function ckCard(o){
+  const st=o.status||'new', S=CK_STATUS[st]||[st,'#94a3b8','•'], rep=o.customerReport==='not_received';
+  const hist=[{s:'new',at:o.createdAt,by:'العميل'}].concat((o.history||[]).map(h=>({s:h.s,at:h.at,by:h.by||'المشرف'})));
+  const tl=hist.map(h=>`<li><i style="background:${(CK_STATUS[h.s]||[0,'#94a3b8'])[1]}"></i><span><b>${esc((CK_STATUS[h.s]||[h.s])[0])}</b> · ${esc(h.by||'')}</span><em>${when(h.at)}</em></li>`).join('');
+  return `<div class="ck-card" style="--c:${S[1]}">
+    <div class="ck-st"><span class="ck-ic">${S[2]}</span><div><small>حالة الطلب</small><b>${esc(S[0])}</b></div><span class="oid" data-copy="${esc(ckNum(o.id))}">#${esc(ckNum(o.id))}</span></div>
+    ${rep?`<div class="alert">${I('alert')} العميل أبلغ: لم أستلم المنتج</div>`:''}
+    <div class="flds">${fld('المنتج',esc(o.product||'—')+(o.duration?' · '+esc(o.duration):''))}${fld('السعر',o.total?esc(o.total)+' DA':'—')}${fld('العميل',esc(o.name||o.accountName||'—'))}${fld('الهاتف','<bdi dir="ltr">'+esc(o.phone||'—')+'</bdi>')}${o.accountEmail?fld('البريد','<bdi dir="ltr">'+esc(o.accountEmail)+'</bdi>'):''}${fld('تاريخ الطلب',when(o.createdAt))}${o.statusUpdatedAt?fld('آخر تغيير للحالة',when(o.statusUpdatedAt)):''}</div>
+    ${o.message?`<div class="note">${I('msg')} ${esc(o.message)}</div>`:''}
+    <ul class="ck-tl">${tl}</ul>
+    <div class="steps">${['new','pending','activated','done','cancelled'].map(k=>{const on=st===k||(k==='done'&&['completed','received'].includes(st));return `<button class="step st-${cls(k)} ${on?'on':''}" ${on?'disabled':''} data-ckid="${esc(o.id)}" data-cks="${k}">${LABEL[k]}</button>`}).join('')}</div>
+    <div class="acts"><a href="${esc(waLink(o.phone))}" target="_blank" rel="noopener">واتساب</a><button class="no" data-ckdel="${esc(o.id)}">${I('trash')} حذف</button></div></div>`;
+}
+function ckDeletedCard(l){
+  const S=CK_STATUS.deleted;
+  return `<div class="ck-card" style="--c:${S[1]}"><div class="ck-st"><span class="ck-ic">${S[2]}</span><div><small>حالة الطلب</small><b>${S[0]}</b></div><span class="oid">#${esc(l.number||'')}</span></div>
+    <p class="pv-hint">هذا الطلب حُذف من لوحة التحكم، وهذه بياناته المحفوظة وقت الحذف:</p>
+    <div class="flds">${fld('المنتج',esc(l.product||'—')+(l.duration?' · '+esc(l.duration):''))}${fld('السعر',l.total?esc(l.total)+' DA':'—')}${fld('العميل',esc(l.name||'—'))}${fld('الهاتف','<bdi dir="ltr">'+esc(l.phone||'—')+'</bdi>')}${fld('حالته عند الحذف',esc((CK_STATUS[l.status]||[l.status])[0]))}${fld('تاريخ الطلب',when(l.createdAt))}${fld('تاريخ الحذف',when(l.deletedAt))}${fld('حذفه',esc(l.deletedBy||'—'))}</div></div>`;
+}
+async function ckSearch(q0){
+  const out=$('ckRes'); let q=String(q0!=null?q0:$('ckQ').value).trim().replace(/^#/,'').replace(/\s+/g,'').toLowerCase();
+  if(q0!=null) $('ckQ').value=q0;
+  if(q.length<4){ out.innerHTML='<p class="err">اكتب 4 أحرف أو أرقام على الأقل من رقم الطلب.</p>'; return; }
+  out.innerHTML='<div class="sk"></div>';
+  let found=orders.filter(o=>o.id.toLowerCase().startsWith(q));
+  try{
+    if(!found.length){
+      const s=await db.collection('orders').orderBy('createdAt','desc').limit(2000).get();
+      found=s.docs.map(d=>({id:d.id,...d.data()})).filter(o=>o.id.toLowerCase().startsWith(q));
+    }
+  }catch(e){ out.innerHTML='<p class="err">تعذّر البحث: '+esc(e.code||e.message)+'</p>'; return; }
+  let gone=[];
+  try{ const s=await db.collection('orderLog').get(); gone=s.docs.map(d=>d.data()).filter(l=>String(l.id||'').toLowerCase().startsWith(q)||String(l.number||'').toLowerCase().startsWith(q)); }catch(e){}
+  const alive=new Set(found.map(o=>o.id)); gone=gone.filter(l=>!alive.has(l.id));
+  if(!found.length&&!gone.length){ out.innerHTML=`<div class="ck-card" style="--c:#94a3b8"><div class="ck-st"><span class="ck-ic">🔎</span><div><small>النتيجة</small><b>لا يوجد طلب بهذا الرقم</b></div></div><p class="pv-hint">لا يوجد طلب أو سجل محذوف يطابق "${esc(q.toUpperCase())}". تأكد من الرقم، أو ربما حُذف الطلب قبل تفعيل سجل المحذوفات.</p></div>`; return; }
+  out.innerHTML=(found.length>1||gone.length?`<p class="pv-hint">${found.length+gone.length} نتيجة مطابقة:</p>`:'')+found.map(ckCard).join('')+gone.map(ckDeletedCard).join('');
+}
+document.addEventListener('click',async e=>{
+  const t=e.target.closest('#ckGo,[data-ckn],[data-cks],[data-ckdel]'); if(!t) return;
+  if(t.id==='ckGo') return ckSearch();
+  if(t.dataset.ckn){ go('check'); return ckSearch(t.dataset.ckn); }
+  if(t.dataset.cks){ await setStatus(t.dataset.ckid,t.dataset.cks,t); setTimeout(()=>ckSearch(),500); return; }
+  if(t.dataset.ckdel){ await delOrder(t.dataset.ckdel,t); setTimeout(()=>ckSearch(),700); return; }
+});
+document.addEventListener('keydown',e=>{ if(e.target.id==='ckQ'&&e.key==='Enter') ckSearch(); });
 
 </script>
 </body>
