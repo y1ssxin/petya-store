@@ -758,7 +758,7 @@
     opacity:.7;
   }
   .product-card:hover{
-    transform:translateY(-8px) scale(1.015);
+    transform:none;
     border-color:color-mix(in srgb, var(--pc-glow,var(--accent)) 45%, var(--border-strong));
     box-shadow:var(--shadow-elev), 0 0 0 1px color-mix(in srgb, var(--pc-glow,var(--accent)) 18%, transparent), 0 18px 50px -20px color-mix(in srgb, var(--pc-glow,var(--accent)) 55%, transparent);
   }
@@ -3017,6 +3017,17 @@ body.light .ft-cat a:hover, body.light .ft-col a:hover{ color:var(--accent); }
   .footer-bottom{ justify-content:center; }
 }
 @media (max-width:340px){ .ft-cats{ grid-template-columns:1fr; } }
+
+/* بدون إضاءات دائرية ولا نقاط — تبقى شبكة الخلفية فقط */
+body::before, body::after,
+body .hero::before,
+body .hero-visual::before{ content:none !important; }
+body .hero .blob{ display:none !important; }
+body .bg-grid{
+  opacity:.9;
+  -webkit-mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.35) 65%,transparent 95%);
+          mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,.35) 65%,transparent 95%);
+}
 </style>
 <!-- petya-ios-app -->
 <link rel="manifest" href="manifest.json">
