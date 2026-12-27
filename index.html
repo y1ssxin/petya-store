@@ -3057,6 +3057,46 @@ body .bg-grid{
 </style>
 <link rel="stylesheet" href="petya-glass.css">
 <script src="petya-design.js"></script>
+<style id="hero-gradient-showcase">
+.hero{isolation:isolate;}
+.hero-bg{position:absolute;inset:-100px 0 0;z-index:0;pointer-events:none;overflow:hidden;
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);}
+.hero-bg::before{content:"";position:absolute;inset:-25%;filter:blur(40px);
+  background:
+    radial-gradient(ellipse 34% 28% at 78% 30%,rgba(37,99,235,.55),transparent 70%),
+    radial-gradient(ellipse 28% 34% at 22% 62%,rgba(6,182,212,.34),transparent 70%),
+    radial-gradient(ellipse 30% 24% at 45% 22%,rgba(99,70,230,.38),transparent 70%),
+    radial-gradient(ellipse 40% 22% at 62% 76%,rgba(29,78,216,.36),transparent 70%),
+    conic-gradient(from 210deg at 55% 45%,transparent,rgba(56,189,248,.14),transparent 35%,rgba(124,58,237,.16),transparent 70%);
+  animation:heroMesh 14s ease-in-out infinite alternate;}
+body.light .hero-bg::before{opacity:.5;}
+@keyframes heroMesh{to{transform:translate(4%,-3%) rotate(8deg) scale(1.08);}}
+.hero-visual{min-width:0;}
+.hero .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));}
+.sx-slider{display:grid;width:100%;}
+.sx-card{grid-area:1/1;display:block;opacity:0;visibility:hidden;animation:sxFade 20s linear infinite;}
+.sx-card img{width:100%;height:auto;}
+@keyframes sxFade{
+  0%{opacity:0;visibility:hidden;}
+  2.5%,12.5%{opacity:1;visibility:visible;}
+  15%,100%{opacity:0;visibility:hidden;}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero-bg::before{animation:none;}
+  .sx-card{animation:none;}
+  .sx-card:first-child{opacity:1;visibility:visible;}
+}
+.sx-panel.hv-card{padding:14px;min-width:0;}
+.sx-panel .hv-head{margin-bottom:12px;padding-inline:6px;}
+.sx-panel .hv-head h3{font-size:14px;}
+.sx-slider{border-radius:16px;overflow:hidden;box-shadow:0 14px 34px rgba(2,8,30,.38);}
+.sx-bars{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;margin-top:12px;padding-inline:6px;}
+.sx-bars i{height:3px;border-radius:3px;overflow:hidden;background:rgba(127,160,220,.24);}
+.sx-bars b{display:block;height:100%;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#3b82f6,#22d3ee);animation:sxBar 20s linear infinite;}
+@keyframes sxBar{0%{transform:scaleX(0);}12.4%{transform:scaleX(1);}12.5%,100%{transform:scaleX(0);}}
+.sx-panel:hover :is(.sx-card,.sx-bars b),.sx-panel:focus-within :is(.sx-card,.sx-bars b){animation-play-state:paused;}
+@media (prefers-reduced-motion:reduce){.sx-bars{display:none;}}
+</style>
 </head>
 <body id="top">
 <script>
@@ -3071,7 +3111,6 @@ body .bg-grid{
   })();
 </script>
 
-<div class="bg-grid" aria-hidden="true"></div>
 
 <header>
   <nav class="nav wrap">
@@ -3117,6 +3156,7 @@ body .bg-grid{
 
   <!-- ================= HERO ================= -->
   <section class="hero">
+    <div class="hero-bg" aria-hidden="true"></div>
     <div class="blob blob-1"></div>
     <div class="blob blob-2"></div>
     <div class="blob blob-3"></div>
@@ -3134,7 +3174,6 @@ body .bg-grid{
         <div class="hero-stats">
           <div class="stat"><b>+9</b><span>خدمات رقمية</span></div>
           <div class="stat"><b>خلال 15 دقيقة</b><span>متوسط وقت التسليم</span></div>
-          <div class="stat"><b>ضمان استبدال</b><span>على كل الاشتراكات</span></div>
         </div>
         <div class="trust-row">
           <span>🔒 دفع آمن</span>
@@ -3166,53 +3205,25 @@ body .bg-grid{
           </ol>
         </div>
 
-        <div class="hv-card hv-services-card">
+        <div class="hv-card sx-panel">
           <div class="hv-head">
-            <h3>خدمات متوفرة الآن</h3>
-            <span class="hv-pill">+9 خدمات</span>
+            <h3>اشتراكاتنا المميزة</h3>
+            <a class="hv-pill" href="#products">عرض الكل</a>
           </div>
-          <div class="hv-svc">
-            <a href="#products" class="hv-item" style="--c:#10A37F">
-              <span class="hv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M12 3l7.8 4.5v9L12 21l-7.8-4.5v-9L12 3z"/><circle cx="12" cy="12" r="2.6"/></svg></span>
-              <small>ChatGPT</small>
-            </a>
-            <a href="#products" class="hv-item" style="--c:#6C7BFF">
-              <span class="hv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 5.2 4.8 9.4 10 10-5.2.6-9.4 4.8-10 10-.6-5.2-4.8-9.4-10-10 5.2-.6 9.4-4.8 10-10z"/></svg></span>
-              <small>Gemini</small>
-            </a>
-            <a href="#products" class="hv-item" style="--c:#D97757">
-              <span class="hv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/></svg></span>
-              <small>Claude</small>
-            </a>
-            <a href="#products" class="hv-item" style="--c:#E50914">
-              <span class="hv-ico" aria-hidden="true">N</span>
-              <small>Netflix</small>
-            </a>
-            <a href="#products" class="hv-item" style="--c:#8B3DFF">
-              <span class="hv-ico" aria-hidden="true">C</span>
-              <small>Canva</small>
-            </a>
-            <a href="#products" class="hv-item" style="--c:#17D7C6;--g:#06302C">
-              <span class="hv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="6" cy="7" r="2.6"/><circle cx="6" cy="17" r="2.6"/><path d="M8.2 8.6L20 18M8.2 15.4L20 6"/></svg></span>
-              <small>CapCut</small>
-            </a>
-            <a href="#products" class="hv-item" style="--c:#FFFC00;--g:#231F00">
-              <span class="hv-ico" aria-hidden="true">S+</span>
-              <small><bdi>Snapchat+</bdi></small>
-            </a>
-            <a href="#products" class="hv-item" style="--c:#113CCF">
-              <span class="hv-ico" aria-hidden="true">D+</span>
-              <small><bdi>Disney+</bdi></small>
-            </a>
-            <a href="#products" class="hv-item hv-more">
-              <span class="hv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>
-              <small>المزيد</small>
-            </a>
-          </div>
+          <div class="sx-slider" dir="ltr">
+          <a class="sx-card" style="animation-delay:-0.5s" href="chatgpt.html"><img src="chatgpt-promo.webp" alt="ChatGPT" width="816" height="408" decoding="async"></a>
+          <a class="sx-card" style="animation-delay:2.0s" href="gemini.html"><img src="gemini-promo.webp" alt="Gemini" width="816" height="408" decoding="async"></a>
+          <a class="sx-card" style="animation-delay:4.5s" href="capcut.html"><img src="capcut-promo.webp" alt="CapCut" width="816" height="408" decoding="async"></a>
+          <a class="sx-card" style="animation-delay:7.0s" href="snapchat.html"><img src="snapchat-promo.webp" alt="Snapchat+" width="816" height="408" decoding="async"></a>
+          <a class="sx-card" style="animation-delay:9.5s" href="youtube.html"><img src="youtube-promo.webp" alt="YouTube Premium" width="816" height="408" decoding="async"></a>
+          <a class="sx-card" style="animation-delay:12.0s" href="microsoft365.html"><img src="microsoft365-promo.webp" alt="Microsoft 365" width="816" height="408" decoding="async"></a>
+          <a class="sx-card" style="animation-delay:14.5s" href="steam.html"><img src="steam-promo.webp" alt="Steam" width="816" height="408" decoding="async"></a>
+          <a class="sx-card" style="animation-delay:17.0s" href="xbox-giftcard.html"><img src="xbox-promo.webp" alt="Xbox" width="816" height="408" decoding="async"></a>
+        </div>
+          <div class="sx-bars" dir="ltr" aria-hidden="true"><i><b style="animation-delay:0.0s"></b></i><i><b style="animation-delay:2.5s"></b></i><i><b style="animation-delay:5.0s"></b></i><i><b style="animation-delay:7.5s"></b></i><i><b style="animation-delay:10.0s"></b></i><i><b style="animation-delay:12.5s"></b></i><i><b style="animation-delay:15.0s"></b></i><i><b style="animation-delay:17.5s"></b></i></div>
         </div>
 
         <span class="hv-chip hv-chip-1">⚡ تسليم خلال 15 دقيقة</span>
-        <span class="hv-chip hv-chip-2">🛡️ ضمان استبدال</span>
       </div>
     </div>
   </section>
